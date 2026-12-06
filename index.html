@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#53225C">
 <meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
 <title>Provident home page</title>
 <meta name="description" content="Sit a practice exam by hand, photograph your pages, and get them marked.">
 <style>
 /* Plan: one short page under the purple bar. Three fanned exam covers, one sentence,
    two buttons, the carousel of curriculums, then the footer. No JavaScript.
-   Georgia throughout. */
+   Georgia throughout.
+   The page is a column that fills the screen, up to 42rem tall. Whatever height the
+   bar, the carousel and the footer leave goes to the block above the carousel. */
 :root{color-scheme:light;--paper:#FFFFFF;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--brand:#53225C;--focus:#202D85;--card:26rem;--bar:3.5rem;--serif:Georgia,"Noto Serif",serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 var(--serif)}
+body{display:flex;flex-direction:column;min-height:min(100svh,42rem);margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 var(--serif)}
 h1,p,ul{margin:0}
 a{color:inherit;text-underline-offset:.18em}
 a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -53,18 +56,22 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 </header>
 
 <style>
-/* This block, the carousel and the footer are meant to fit one screen under the bar.
+/* --w is the width of the carousel's front card and --g the gap either side of it.
+   The footer is as wide as the front card plus both gaps. */
+:root{--w:85vw;--g:.75rem}
+main{display:flex;flex:1 0 auto;flex-direction:column}
+/* The fan, sentence and buttons sit in the middle of the height this block is given.
    --k is the room kept for everything except the fanned pages. Where the browser
    can do the sum, the pages shrink on a short screen to fit what is left. */
-.inside{--fh:5.5rem;--kb:30rem;--kx:0rem;--k:calc(var(--kb) + var(--kx));display:grid;justify-items:center;padding:1.875rem 5vw 0;text-align:center}
+.inside{--fh:5.5rem;--k:30.75rem;display:grid;flex:1 0 auto;align-content:center;justify-items:center;padding:1.875rem 5vw 0;text-align:center}
 @supports (height:min(1svh,1px)){
   .inside{--fh:max(4rem,min(6.5rem,calc(100svh - var(--k))))}
 }
-.say{display:grid;justify-items:center;gap:.875rem}
+.say{display:grid;justify-items:center;gap:1rem}
 /* The carousel of curriculum cards. Every 3.5 seconds it turns one place: the card
    in the middle shrinks away to the left and the next one grows into the middle.
    Moving and resizing by transform only. */
-.strip{--w:85vw;--g:.75rem;--p:calc(var(--w) * .78 + var(--g));--d:calc(var(--w) * .11);overflow:hidden;padding:2rem 0 .375rem}
+.strip{--p:calc(var(--w) * .78 + var(--g));--d:calc(var(--w) * .11);overflow:hidden;padding:2rem 0 .375rem}
 .strip-track{display:flex;margin-left:50%;transform:translateX(calc(-1 * (8 * var(--p) + var(--w) / 2)))}
 .strip ul{display:flex;flex:none;list-style:none;padding:0}
 .strip li{position:relative;z-index:1;display:flex;flex:none;flex-direction:column;justify-content:space-between;overflow:hidden;width:var(--w);margin-right:calc(var(--p) - var(--w));padding:.5625rem 1rem .625rem;background:var(--c);border-radius:.5rem;color:var(--t,#000);text-align:left;transform:translateX(var(--d)) scale(.78)}
@@ -85,7 +92,7 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .st span{flex:1;font-size:.8125rem;line-height:1.3}
 .st b{display:block;font-size:1.375rem;line-height:1.15}
 @media (min-width:30.6em){
-  .strip{--w:var(--card)}
+  :root{--w:var(--card)}
 }
 @keyframes turn{
 0%,10.7%{transform:translateX(calc(-1 * (8 * var(--p) + var(--w) / 2)))}
@@ -122,7 +129,7 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){
   .live li:first-child{z-index:2;transform:none}
 }
-.fan{position:relative;width:calc(var(--fh) / 1.414);height:var(--fh);margin-bottom:1.5rem}
+.fan{position:relative;width:calc(var(--fh) / 1.414);height:var(--fh);margin-bottom:1.75rem}
 .cover{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:.1875rem;box-shadow:0 .25rem .75rem rgba(0,0,0,.14);transform-origin:50% 100%;text-align:left}
 .cover::before{content:"";display:block;height:17%;background:var(--brand) url(provident-logo-white.png) center / 64% auto no-repeat}
 .cover .t{display:block;height:5%;margin:14% 36% 6% 11%;background:#2B2B33}
@@ -132,10 +139,10 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .c1{z-index:3;transform:rotate(-13deg) translateX(-36%)}
 .c2{z-index:2}
 .c3{z-index:1;transform:rotate(13deg) translateX(36%)}
-.pitch{max-width:22em;font-size:1rem;line-height:1.4}
+.pitch{max-width:22em;font-size:1rem;font-size:clamp(1rem,4.6vw,1.125rem);line-height:1.4}
 .half{display:inline-block}
 .acts{display:flex;justify-content:center}
-.btn{display:block;padding:.625rem 1.625rem;background:var(--brand);color:#fff;border-radius:62.5rem;font-size:.9375rem;line-height:1.4;text-align:center;text-decoration:none}
+.btn{display:block;padding:.625rem 1.625rem;background:var(--brand);color:#fff;border-radius:62.5rem;font-size:.9375rem;font-size:clamp(.9375rem,4.3vw,1.0625rem);line-height:1.4;text-align:center;text-decoration:none}
 .btn:hover{background:#6A2E75}
 .btn + .btn{margin-left:.75rem}
 .ghost{background:none;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
@@ -146,36 +153,16 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){
   .c1,.c3{animation:fan .8s .3s ease-out backwards}
 }
-.foot{padding:0 10vw;color:var(--soft)}
-.foot-in{position:relative;max-width:calc(var(--card) - 1.5rem);margin:0 auto;padding-top:.5rem;padding-bottom:.75rem;font-size:.6875rem;line-height:1.25rem;text-align:left}
+.foot{color:var(--soft)}
+.foot-in{position:relative;width:calc(var(--w) + 2 * var(--g));margin:0 auto;padding:.5rem 0 .75rem;font-size:.6875rem;font-size:clamp(.6875rem,3.3vw,.8125rem);line-height:1.7;text-align:left}
 .co{letter-spacing:.03em}
 .foot ul{list-style:none;padding:0}
 .foot li{overflow-wrap:anywhere}
-.region{position:absolute;right:-.6875rem;bottom:.125rem;display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:50%}
+.region{position:absolute;right:0;bottom:.125rem;display:flex;align-items:center;justify-content:flex-end;width:2.75rem;height:2.75rem;border-radius:50%}
 .region svg{display:block}
-@media (min-height:40em){
-  .inside{--kb:32.25rem;padding-top:2.625rem}
-  .fan{margin-bottom:1.75rem}
-  .say{gap:1rem}
-  .strip{padding-top:2.5rem}
-}
-@media (min-height:44em){
-  .inside{--kb:35rem;padding-top:3.875rem}
-  .fan{margin-bottom:2.25rem}
-  .say{gap:1.25rem}
-  .strip{padding-top:3.25rem}
-}
-@media (max-width:21.24em){
-  .inside{--kx:3rem}
-}
-@media (max-width:19.99em){
-  .inside{--kx:4.5rem}
-}
 @media (min-width:48em) and (min-height:44em){
   :root{--card:30rem}
-  .inside{--kx:1.5rem}
   .pitch{font-size:1.1875rem}
-  .btn{font-size:1.0625rem}
 }
 @media (min-width:48em) and (min-height:52em){
   :root{--card:34rem}
