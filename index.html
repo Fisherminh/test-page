@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#53225C">
+<meta name="robots" content="noindex,nofollow">
+<title>Provident home page</title>
+<meta name="description" content="Sit a practice exam by hand, photograph your pages, and get them marked.">
+<style>
+/* Plan: the first screen is the purple bar and three handwritten answers, one per
+   subject. Scrolling plays each one: aimed at, photographed, uploaded, then marked in
+   red, with each answer one frame behind the one above it. Browsers without scroll
+   timelines, and visitors who ask for less motion, get the marked answers as a still.
+   No JavaScript. Georgia throughout. */
+:root{color-scheme:light;--paper:#FFFFFF;--mist:#F5F5F7;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--feint:#C9D6E8;--brand:#53225C;--biro:#202D85;--card:26rem;--pen:#D60036;--good:#00592E;--bar:3.5rem;--serif:Georgia,"Noto Serif",serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 var(--serif)}
+h1,h2,h3,p,ul,figure{margin:0}
+h1,h2{font-weight:400;text-wrap:balance}
+a{color:inherit;text-underline-offset:.18em}
+a:focus-visible{outline:3px solid var(--biro);outline-offset:3px}
+sup{font-size:.7em;line-height:0}
+.wrap{max-width:66rem;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<style>
+.skip:focus{position:static;width:auto;height:auto;clip:auto}
+.bar{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:3rem 1fr 3rem;align-items:center;height:var(--bar);padding:0 .5rem;background:var(--brand);color:#fff}
+.bar a{display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:50%}
+.bar a:focus-visible{outline-color:#fff;outline-offset:-3px}
+.bar .brand{justify-self:center;width:auto;height:auto;border-radius:0}
+.bar svg{display:block}
+.brand img{display:block;width:8.5rem;height:auto}
+@media (min-width:48em){
+  :root{--bar:4rem}
+  .bar{padding:0 1.5rem}
+  .brand img{width:10rem}
+}
+@media (min-width:48em) and (max-height:39.99em){
+  :root{--bar:3.5rem}
+}
+</style>
+<a class="vh skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a href="#" aria-label="Menu">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </a>
+  <a class="brand" href="#"><img src="provident-logo-white.png" alt="Provident" width="600" height="170"></a>
+  <a href="#" aria-label="Sign in">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+  </a>
+</header>
+
+<div class="track">
+<div class="pin">
+<style>
+.track{background:var(--mist)}
+.pin{position:relative;display:grid}
+.scene{display:grid;justify-items:center;gap:1.25rem;padding:1.25rem 10vw 1.75rem}
+.card{position:relative;width:100%;max-width:calc(var(--card) - 1.5rem)}
+.sheet{display:grid;grid-template-columns:1fr auto;column-gap:.625rem;padding:.5625rem .625rem;background:#fff;color:#000;border:1px solid var(--line);border-radius:.375rem;box-shadow:0 .5rem 1.5rem rgba(0,0,0,.1),0 .0625rem .25rem rgba(0,0,0,.06);font-size:.9375rem;line-height:1.45;text-align:left}
+.q-head{grid-column:1;grid-row:1;font-weight:700}
+.alloc{grid-column:2;grid-row:1;justify-self:end;font-size:.9375em;color:var(--soft)}
+.q-text{grid-column:1 / -1;grid-row:2}
+.hand{grid-column:1;grid-row:3;margin-top:.125rem;border-top:1px solid var(--feint);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.625em - 1px),var(--feint) calc(1.625em - 1px),var(--feint) 1.625em);font-style:italic;line-height:1.625;color:var(--biro)}
+.fill{color:var(--pen)}
+.nw{white-space:nowrap}
+.mark{grid-column:2;grid-row:3;align-self:center;justify-self:center;width:2.5rem;height:2.5rem;border:1.5px solid var(--pen);border-radius:50%;font-style:italic;line-height:2.3rem;color:var(--pen);text-align:center}
+.full{border-color:var(--good);color:var(--good)}
+.tick{display:inline-block;width:.4375rem;height:.8125rem;margin-left:.625rem;border:solid var(--good);border-width:0 2px 2px 0;transform:rotate(40deg)}
+.finder,.screen,.cue{display:none}
+.finder{position:absolute;top:-.375rem;right:-.375rem;bottom:-.375rem;left:-.375rem;pointer-events:none}
+.finder i{position:absolute;width:.875rem;height:.875rem;border:2px solid var(--ink)}
+.finder i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.finder i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.finder i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.finder i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.screen{position:absolute;top:0;right:0;bottom:0;left:0;align-items:center;justify-content:center;border-radius:.375rem;color:#fff;pointer-events:none}
+.screen svg{display:block}
+.camera{background:#000}
+.upload{background:var(--brand)}
+.cue{position:absolute;right:0;bottom:.25rem;left:0;font-size:1rem;font-style:italic;line-height:1.3;color:var(--soft);text-align:center}
+@media (min-height:48em) and (min-width:22em){
+  .sheet{padding:.75rem .875rem;font-size:1.0625rem}
+}
+@media (min-height:56em) and (min-width:22em){
+  .sheet{padding:.875rem 1rem;font-size:1.125rem}
+  .mark{width:2.75rem;height:2.75rem;line-height:2.55rem}
+}
+@media (min-width:48em) and (min-height:44em){
+  :root{--card:30rem}
+}
+@media (min-width:48em) and (min-height:52em){
+  :root{--card:34rem}
+}
+
+/* The scroll scene. Only fading and moving, so the browser can run it cheaply.
+   Each answer plays the same five frames over its own stretch of the scroll. */
+@keyframes cue{0%{opacity:1}4%,100%{opacity:0}}
+@keyframes finder{0%,6%{opacity:0;transform:scale(1.03)}16%,56%{opacity:1;transform:scale(1)}62%,100%{opacity:0;transform:scale(1)}}
+@keyframes camera{0%,36%{opacity:0}44%,62%{opacity:1}62.1%,100%{opacity:0}}
+@keyframes lens{0%,36%{transform:scale(.8)}44%,100%{transform:scale(1)}}
+@keyframes upload{0%,56%{opacity:0}62%,80%{opacity:1}88%,100%{opacity:0}}
+@keyframes send{0%,58%{transform:translateY(.375rem)}70%,100%{transform:translateY(0)}}
+@keyframes tick{0%,86%{opacity:0}93%,100%{opacity:1}}
+@keyframes fill{0%,86%{opacity:0}96%,100%{opacity:1}}
+@keyframes mark{0%,90%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+@supports (animation-timeline:view()){
+@media (prefers-reduced-motion:no-preference) and (min-height:35em) and (min-width:21.25em),(prefers-reduced-motion:no-preference) and (min-height:38em) and (min-width:18.75em),(prefers-reduced-motion:no-preference) and (min-height:40em) and (min-width:17.5em){
+  .track{height:300svh;overflow-x:clip;view-timeline:--scene block;view-timeline-inset:var(--bar) 0px}
+  .pin{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden}
+  .scene{align-content:space-evenly;gap:0;padding-top:0;padding-bottom:0}
+  .card{--from:0%;--to:60%}
+  .card:nth-of-type(2){--from:15%;--to:75%}
+  .card:nth-of-type(3){--from:30%;--to:90%}
+  .screen{display:flex}
+  .finder,.cue{display:block}
+  .cue{animation:cue linear both;animation-timeline:--scene;animation-range:contain}
+  .finder{animation:finder linear both}
+  .camera{animation:camera linear both}
+  .camera svg{animation:lens linear both}
+  .upload{animation:upload linear both}
+  .upload svg{animation:send linear both}
+  .tick{animation:tick linear both}
+  .fill{animation:fill linear both}
+  .mark{animation:mark linear both}
+  .finder,.camera,.camera svg,.upload,.upload svg,.tick,.fill,.mark{animation-timeline:--scene;animation-range:contain var(--from) contain var(--to)}
+}
+}
+</style>
+<main class="scene" id="main">
+  <h1 class="vh">Provident. Sit a practice exam by hand and get it marked.</h1>
+
+  <figure class="card">
+    <div class="sheet">
+      <p class="q-head">Question 8</p>
+      <p class="alloc">2 marks</p>
+      <p class="q-text">Differentiate <i>y</i> = <i>x</i><sup>2</sup><i>e</i><sup>3<i>x</i></sup>.</p>
+      <p class="hand">u = x<sup>2</sup>, v = e<sup>3x</sup><br>u′ = 2x, v′ = 3e<sup>3x</sup><br><span class="fill"><span class="vh">Completed by Provident: </span>dy/dx = u′v + uv′<br>= 2xe<sup>3x</sup> + 3x<sup>2</sup>e<sup>3x</sup></span></p>
+      <p class="mark"><span class="vh">Mark given: </span>1/2</p>
+    </div>
+    <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="screen camera" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
+    <div class="screen upload" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+    <figcaption class="vh">An example Maths answer, marked by Provident.</figcaption>
+  </figure>
+
+  <figure class="card">
+    <div class="sheet">
+      <p class="q-head">Question 6</p>
+      <p class="alloc">2 marks</p>
+      <p class="q-text">What do mitochondria do?</p>
+      <p class="hand">They make energy <span class="fill"><span class="vh">Completed by Provident: </span>by aerobic respiration, as ATP.</span></p>
+      <p class="mark"><span class="vh">Mark given: </span>1/2</p>
+    </div>
+    <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="screen camera" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
+    <div class="screen upload" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+    <figcaption class="vh">An example Biology answer, marked by Provident.</figcaption>
+  </figure>
+
+  <figure class="card">
+    <div class="sheet">
+      <p class="q-head">Question 11</p>
+      <p class="alloc">2 marks</p>
+      <p class="q-text">Define acting in good faith.</p>
+      <p class="hand">Acting honestly and fairly, without <span class="nw">deceit.<span class="tick"></span></span></p>
+      <p class="mark full"><span class="vh">Mark given: </span>2/2</p>
+    </div>
+    <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="screen camera" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
+    <div class="screen upload" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+    <figcaption class="vh">An example Legal Studies answer, marked by Provident.</figcaption>
+  </figure>
+</main>
+<p class="cue" aria-hidden="true">Scroll to see them marked</p>
+</div>
+</div>
+
+<style>
+/* The last screen: this section, the carousel and the footer sit under the bar.
+   Any height left over stays blank beneath the footer. */
+.after{--fh:5.5rem;--kb:30rem;--kx:0rem;--k:calc(var(--kb) + var(--kx));display:grid;grid-template-rows:auto auto auto;align-content:start;min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar))}
+/* Where the browser can do the sum, the fanned pages shrink on a short screen
+   so that everything still fits. */
+@supports (height:min(1svh,1px)){
+  .after{--fh:max(4rem,min(6.5rem,calc(100svh - var(--k))))}
+}
+.say{display:grid;justify-items:center;gap:.875rem}
+/* The carousel of curriculum cards. Every 3.5 seconds it turns one place: the card
+   in the middle shrinks away to the left and the next one grows into the middle.
+   Moving and resizing by transform only. */
+.strip{--w:85vw;--g:.75rem;--p:calc(var(--w) * .78 + var(--g));--d:calc(var(--w) * .11);overflow:hidden;padding:2rem 0 .375rem}
+.strip-track{display:flex;margin-left:50%;transform:translateX(calc(-1 * (8 * var(--p) + var(--w) / 2)))}
+.strip ul{display:flex;flex:none;list-style:none;padding:0}
+.strip li{position:relative;z-index:1;display:flex;flex:none;flex-direction:column;justify-content:space-between;overflow:hidden;width:var(--w);margin-right:calc(var(--p) - var(--w));padding:.5625rem 1rem .625rem;background:var(--c);border-radius:.5rem;color:var(--t,#000);text-align:left;transform:translateX(var(--d)) scale(.78)}
+.strip ul:first-child li{transform:translateX(calc(-1 * var(--d))) scale(.78)}
+.strip li::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:url(provident-logo.png) center / 112% auto no-repeat;opacity:.11;pointer-events:none}
+.strip li:nth-child(8)::after{background-image:url(provident-logo-white.png);opacity:.2}
+.strip li:nth-child(1){--c:#FF5EC4}
+.strip li:nth-child(2){--c:#B68400}
+.strip li:nth-child(3){--c:#B8B8FF}
+.strip li:nth-child(4){--c:#B5D1CC}
+.strip li:nth-child(5){--c:#FFE600}
+.strip li:nth-child(6){--c:#C2612C}
+.strip li:nth-child(7){--c:#00D973}
+.strip li:nth-child(8){--c:#0057BA;--t:#fff}
+.nm,.st{position:relative;z-index:1}
+.nm{display:block;font-size:1.5rem;line-height:1.2}
+.st{display:flex;margin-top:.375rem}
+.st span{flex:1;font-size:.8125rem;line-height:1.3}
+.st b{display:block;font-size:1.375rem;line-height:1.15}
+@media (min-width:30.6em){
+  .strip{--w:var(--card)}
+}
+@keyframes turn{
+0%,10.7%{transform:translateX(calc(-1 * (8 * var(--p) + var(--w) / 2)))}
+12.5%,23.2%{transform:translateX(calc(-1 * (9 * var(--p) + var(--w) / 2)))}
+25%,35.7%{transform:translateX(calc(-1 * (10 * var(--p) + var(--w) / 2)))}
+37.5%,48.2%{transform:translateX(calc(-1 * (11 * var(--p) + var(--w) / 2)))}
+50%,60.7%{transform:translateX(calc(-1 * (12 * var(--p) + var(--w) / 2)))}
+62.5%,73.2%{transform:translateX(calc(-1 * (13 * var(--p) + var(--w) / 2)))}
+75%,85.7%{transform:translateX(calc(-1 * (14 * var(--p) + var(--w) / 2)))}
+87.5%,98.2%{transform:translateX(calc(-1 * (15 * var(--p) + var(--w) / 2)))}
+100%{transform:translateX(calc(-1 * (16 * var(--p) + var(--w) / 2)))}
+}
+@keyframes f0{0%,10.7%{z-index:2;transform:translateX(0) scale(1)}12.5%,100%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}}
+@keyframes f1{0%,10.7%{z-index:1;transform:translateX(var(--d)) scale(.78)}12.5%,23.2%{z-index:2;transform:translateX(0) scale(1)}25%,100%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}}
+@keyframes f2{0%,23.2%{z-index:1;transform:translateX(var(--d)) scale(.78)}25%,35.7%{z-index:2;transform:translateX(0) scale(1)}37.5%,100%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}}
+@keyframes f3{0%,35.7%{z-index:1;transform:translateX(var(--d)) scale(.78)}37.5%,48.2%{z-index:2;transform:translateX(0) scale(1)}50%,100%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}}
+@keyframes f4{0%,48.2%{z-index:1;transform:translateX(var(--d)) scale(.78)}50%,60.7%{z-index:2;transform:translateX(0) scale(1)}62.5%,100%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}}
+@keyframes f5{0%,60.7%{z-index:1;transform:translateX(var(--d)) scale(.78)}62.5%,73.2%{z-index:2;transform:translateX(0) scale(1)}75%,100%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}}
+@keyframes f6{0%,73.2%{z-index:1;transform:translateX(var(--d)) scale(.78)}75%,85.7%{z-index:2;transform:translateX(0) scale(1)}87.5%,100%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}}
+@keyframes f7{0%,85.7%{z-index:1;transform:translateX(var(--d)) scale(.78)}87.5%,98.2%{z-index:2;transform:translateX(0) scale(1)}100%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}}
+@keyframes fn{0%,98.2%{z-index:1;transform:translateX(var(--d)) scale(.78)}100%{z-index:2;transform:translateX(0) scale(1)}}
+@media (prefers-reduced-motion:no-preference){
+  .strip-track{animation:turn 28s ease-in-out infinite}
+  .live li:nth-child(1){animation:f0 28s ease-in-out infinite}
+  .live li:nth-child(2){animation:f1 28s ease-in-out infinite}
+  .live li:nth-child(3){animation:f2 28s ease-in-out infinite}
+  .live li:nth-child(4){animation:f3 28s ease-in-out infinite}
+  .live li:nth-child(5){animation:f4 28s ease-in-out infinite}
+  .live li:nth-child(6){animation:f5 28s ease-in-out infinite}
+  .live li:nth-child(7){animation:f6 28s ease-in-out infinite}
+  .live li:nth-child(8){animation:f7 28s ease-in-out infinite}
+  .next li:first-child{animation:fn 28s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:reduce){
+  .live li:first-child{z-index:2;transform:none}
+}
+.inside{display:grid;justify-items:center;padding:1.875rem 7.5vw 0;text-align:center}
+.fan{position:relative;width:calc(var(--fh) / 1.414);height:var(--fh);margin-bottom:1.5rem}
+.cover{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:.1875rem;box-shadow:0 .25rem .75rem rgba(0,0,0,.14);transform-origin:50% 100%;text-align:left}
+.cover::before{content:"";display:block;height:17%;background:var(--brand) url(provident-logo-white.png) center / 64% auto no-repeat}
+.cover .t{display:block;height:5%;margin:14% 36% 6% 11%;background:#2B2B33}
+.cover .l{display:block;height:2.5%;margin:6% 11% 0;background:var(--line)}
+.cover .l:nth-of-type(4){margin-right:38%}
+.cover .box{position:absolute;right:11%;bottom:9%;left:11%;height:12%;border:1px solid var(--soft)}
+.c1{z-index:3;transform:rotate(-13deg) translateX(-36%)}
+.c2{z-index:2}
+.c3{z-index:1;transform:rotate(13deg) translateX(36%)}
+.pitch{max-width:22em;font-size:1rem;line-height:1.4}
+.half{display:inline-block}
+.acts{display:flex;justify-content:center}
+.btn{display:block;padding:.625rem 1.625rem;background:var(--brand);color:#fff;border-radius:62.5rem;font-size:.9375rem;line-height:1.4;text-align:center;text-decoration:none}
+.btn:hover{background:#6A2E75}
+.btn + .btn{margin-left:.75rem}
+.ghost{background:none;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.ghost:hover{background:#F4EEF5}
+/* The covers fan out as this last screen scrolls into place. Moving only. */
+@keyframes fan-left{from{transform:rotate(0deg) translateX(0)}to{transform:rotate(-13deg) translateX(-36%)}}
+@keyframes fan-right{from{transform:rotate(0deg) translateX(0)}to{transform:rotate(13deg) translateX(36%)}}
+@supports (animation-timeline:view()){
+@media (prefers-reduced-motion:no-preference){
+  .after{view-timeline:--end block}
+  .c1{animation:fan-left linear both}
+  .c3{animation:fan-right linear both}
+  .c1,.c3{animation-timeline:--end;animation-range:entry 40% entry 100%}
+}
+}
+.foot{padding:0 10vw;color:var(--soft)}
+.foot-in{max-width:calc(var(--card) - 1.5rem);margin:0 auto;padding-top:.5rem;padding-bottom:.75rem;font-size:.6875rem;line-height:1.25rem;text-align:left}
+.co{letter-spacing:.03em}
+.foot ul{list-style:none;padding:0}
+.foot li{overflow-wrap:anywhere}
+.foot-in{position:relative}
+.region{position:absolute;right:-.6875rem;bottom:.125rem;display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:50%}
+.region svg{display:block}
+@media (min-height:40em){
+  .after{--kb:32.25rem}
+  .inside{padding-top:2.625rem}
+  .fan{margin-bottom:1.75rem}
+  .say{gap:1rem}
+  .strip{padding-top:2.5rem}
+}
+@media (min-height:44em){
+  .after{--kb:35rem}
+  .inside{padding-top:3.875rem}
+  .fan{margin-bottom:2.25rem}
+  .say{gap:1.25rem}
+  .strip{padding-top:3.25rem}
+}
+@media (max-width:21.24em){
+  .after{--kx:3rem}
+}
+@media (max-width:19.99em){
+  .after{--kx:4.5rem}
+}
+@media (min-width:48em) and (min-height:44em){
+  .after{--kx:1.5rem}
+  .pitch{font-size:1.1875rem}
+  .btn{font-size:1.0625rem}
+}
+</style>
+<div class="after">
+  <section class="inside">
+    <h2 class="vh">Past papers from Provident</h2>
+    <div class="fan" aria-hidden="true">
+      <div class="cover c1"><span class="t"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="box"></span></div>
+      <div class="cover c2"><span class="t"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="box"></span></div>
+      <div class="cover c3"><span class="t"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="box"></span></div>
+    </div>
+    <div class="say">
+      <p class="pitch"><span class="half"><span class="nw">Now with original</span> <span class="nw">and official*</span></span> <span class="half"><span class="nw">past exam questions</span> <span class="nw">for Aussie students</span></span></p>
+      <p class="acts"><a class="btn" href="#">Sign up</a><a class="btn ghost" href="#">Learn more</a></p>
+    </div>
+  </section>
+  <div class="strip">
+    <div class="strip-track">
+      <ul aria-hidden="true">
+        <li><b class="nm">VCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>600</b> Questions</span><span><b>26</b> Exams</span></span></li>
+        <li><b class="nm">HSC</b><span class="st"><span><b>12</b> Subjects</span><span><b>580</b> Questions</span><span><b>24</b> Exams</span></span></li>
+        <li><b class="nm">QCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>540</b> Questions</span><span><b>22</b> Exams</span></span></li>
+        <li><b class="nm">WACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>500</b> Questions</span><span><b>20</b> Exams</span></span></li>
+        <li><b class="nm">SACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="nm">TCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>420</b> Questions</span><span><b>16</b> Exams</span></span></li>
+        <li><b class="nm">NTCET</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="nm">ACT</b><span class="st"><span><b>12</b> Subjects</span><span><b>380</b> Questions</span><span><b>14</b> Exams</span></span></li>
+      </ul>
+      <ul class="live">
+        <li><b class="nm">VCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>600</b> Questions</span><span><b>26</b> Exams</span></span></li>
+        <li><b class="nm">HSC</b><span class="st"><span><b>12</b> Subjects</span><span><b>580</b> Questions</span><span><b>24</b> Exams</span></span></li>
+        <li><b class="nm">QCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>540</b> Questions</span><span><b>22</b> Exams</span></span></li>
+        <li><b class="nm">WACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>500</b> Questions</span><span><b>20</b> Exams</span></span></li>
+        <li><b class="nm">SACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="nm">TCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>420</b> Questions</span><span><b>16</b> Exams</span></span></li>
+        <li><b class="nm">NTCET</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="nm">ACT</b><span class="st"><span><b>12</b> Subjects</span><span><b>380</b> Questions</span><span><b>14</b> Exams</span></span></li>
+      </ul>
+      <ul class="next" aria-hidden="true">
+        <li><b class="nm">VCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>600</b> Questions</span><span><b>26</b> Exams</span></span></li>
+        <li><b class="nm">HSC</b><span class="st"><span><b>12</b> Subjects</span><span><b>580</b> Questions</span><span><b>24</b> Exams</span></span></li>
+        <li><b class="nm">QCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>540</b> Questions</span><span><b>22</b> Exams</span></span></li>
+        <li><b class="nm">WACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>500</b> Questions</span><span><b>20</b> Exams</span></span></li>
+        <li><b class="nm">SACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="nm">TCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>420</b> Questions</span><span><b>16</b> Exams</span></span></li>
+        <li><b class="nm">NTCET</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="nm">ACT</b><span class="st"><span><b>12</b> Subjects</span><span><b>380</b> Questions</span><span><b>14</b> Exams</span></span></li>
+      </ul>
+    </div>
+  </div>
+  <footer class="foot">
+    <div class="foot-in">
+      <p class="co">PROVIDENT MARKING PROPRIETARY LIMITED<br>ABN 26 701 441 625</p>
+      <ul>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li>Contact: <a href="mailto:enquiries@providentmarking.com.au">enquiries@providentmarking.com.au</a></li>
+      </ul>
+      <a class="region" href="#" aria-label="Change region">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.600-3.8-9S9.500 5.600 12 3z"/></svg>
+      </a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
