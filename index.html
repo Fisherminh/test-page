@@ -8,22 +8,18 @@
 <title>Provident home page</title>
 <meta name="description" content="Sit a practice exam by hand, photograph your pages, and get them marked.">
 <style>
-/* Plan: the first screen is the purple bar and three handwritten answers, one per
-   subject. Scrolling plays each one: aimed at, photographed, uploaded, then marked in
-   red, with each answer one frame behind the one above it. Browsers without scroll
-   timelines, and visitors who ask for less motion, get the marked answers as a still.
-   No JavaScript. Georgia throughout. */
-:root{color-scheme:light;--paper:#FFFFFF;--mist:#F5F5F7;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--feint:#C9D6E8;--brand:#53225C;--biro:#202D85;--card:26rem;--pen:#D60036;--good:#00592E;--bar:3.5rem;--serif:Georgia,"Noto Serif",serif}
+/* Plan: one short page under the purple bar. Three fanned exam covers, one sentence,
+   two buttons, the carousel of curriculums, then the footer. No JavaScript.
+   Georgia throughout. */
+:root{color-scheme:light;--paper:#FFFFFF;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--brand:#53225C;--focus:#202D85;--card:26rem;--bar:3.5rem;--serif:Georgia,"Noto Serif",serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 var(--serif)}
-h1,h2,h3,p,ul,figure{margin:0}
-h1,h2{font-weight:400;text-wrap:balance}
+h1,p,ul{margin:0}
 a{color:inherit;text-underline-offset:.18em}
-a:focus-visible{outline:3px solid var(--biro);outline-offset:3px}
-sup{font-size:.7em;line-height:0}
-.wrap{max-width:66rem;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nw{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -56,140 +52,13 @@ sup{font-size:.7em;line-height:0}
   </a>
 </header>
 
-<div class="track">
-<div class="pin">
 <style>
-.track{background:var(--mist)}
-.pin{position:relative;display:grid}
-.scene{display:grid;justify-items:center;gap:1.25rem;padding:1.25rem 10vw 1.75rem}
-.card{position:relative;width:100%;max-width:calc(var(--card) - 1.5rem)}
-.sheet{display:grid;grid-template-columns:1fr auto;column-gap:.625rem;padding:.5625rem .625rem;background:#fff;color:#000;border:1px solid var(--line);border-radius:.375rem;box-shadow:0 .5rem 1.5rem rgba(0,0,0,.1),0 .0625rem .25rem rgba(0,0,0,.06);font-size:.9375rem;line-height:1.45;text-align:left}
-.q-head{grid-column:1;grid-row:1;font-weight:700}
-.alloc{grid-column:2;grid-row:1;justify-self:end;font-size:.9375em;color:var(--soft)}
-.q-text{grid-column:1 / -1;grid-row:2}
-.hand{grid-column:1;grid-row:3;margin-top:.125rem;border-top:1px solid var(--feint);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.625em - 1px),var(--feint) calc(1.625em - 1px),var(--feint) 1.625em);font-style:italic;line-height:1.625;color:var(--biro)}
-.fill{color:var(--pen)}
-.nw{white-space:nowrap}
-.mark{grid-column:2;grid-row:3;align-self:center;justify-self:center;width:2.5rem;height:2.5rem;border:1.5px solid var(--pen);border-radius:50%;font-style:italic;line-height:2.3rem;color:var(--pen);text-align:center}
-.full{border-color:var(--good);color:var(--good)}
-.tick{display:inline-block;width:.4375rem;height:.8125rem;margin-left:.625rem;border:solid var(--good);border-width:0 2px 2px 0;transform:rotate(40deg)}
-.finder,.screen,.cue{display:none}
-.finder{position:absolute;top:-.375rem;right:-.375rem;bottom:-.375rem;left:-.375rem;pointer-events:none}
-.finder i{position:absolute;width:.875rem;height:.875rem;border:2px solid var(--ink)}
-.finder i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
-.finder i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
-.finder i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
-.finder i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
-.screen{position:absolute;top:0;right:0;bottom:0;left:0;align-items:center;justify-content:center;border-radius:.375rem;color:#fff;pointer-events:none}
-.screen svg{display:block}
-.camera{background:#000}
-.upload{background:var(--brand)}
-.cue{position:absolute;right:0;bottom:.25rem;left:0;font-size:1rem;font-style:italic;line-height:1.3;color:var(--soft);text-align:center}
-@media (min-height:48em) and (min-width:22em){
-  .sheet{padding:.75rem .875rem;font-size:1.0625rem}
-}
-@media (min-height:56em) and (min-width:22em){
-  .sheet{padding:.875rem 1rem;font-size:1.125rem}
-  .mark{width:2.75rem;height:2.75rem;line-height:2.55rem}
-}
-@media (min-width:48em) and (min-height:44em){
-  :root{--card:30rem}
-}
-@media (min-width:48em) and (min-height:52em){
-  :root{--card:34rem}
-}
-
-/* The scroll scene. Only fading and moving, so the browser can run it cheaply.
-   Each answer plays the same five frames over its own stretch of the scroll. */
-@keyframes cue{0%{opacity:1}4%,100%{opacity:0}}
-@keyframes finder{0%,6%{opacity:0;transform:scale(1.03)}16%,56%{opacity:1;transform:scale(1)}62%,100%{opacity:0;transform:scale(1)}}
-@keyframes camera{0%,36%{opacity:0}44%,62%{opacity:1}62.1%,100%{opacity:0}}
-@keyframes lens{0%,36%{transform:scale(.8)}44%,100%{transform:scale(1)}}
-@keyframes upload{0%,56%{opacity:0}62%,80%{opacity:1}88%,100%{opacity:0}}
-@keyframes send{0%,58%{transform:translateY(.375rem)}70%,100%{transform:translateY(0)}}
-@keyframes tick{0%,86%{opacity:0}93%,100%{opacity:1}}
-@keyframes fill{0%,86%{opacity:0}96%,100%{opacity:1}}
-@keyframes mark{0%,90%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
-@supports (animation-timeline:view()){
-@media (prefers-reduced-motion:no-preference) and (min-height:35em) and (min-width:21.25em),(prefers-reduced-motion:no-preference) and (min-height:38em) and (min-width:18.75em),(prefers-reduced-motion:no-preference) and (min-height:40em) and (min-width:17.5em){
-  .track{height:300svh;overflow-x:clip;view-timeline:--scene block;view-timeline-inset:var(--bar) 0px}
-  .pin{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden}
-  .scene{align-content:space-evenly;gap:0;padding-top:0;padding-bottom:0}
-  .card{--from:0%;--to:60%}
-  .card:nth-of-type(2){--from:15%;--to:75%}
-  .card:nth-of-type(3){--from:30%;--to:90%}
-  .screen{display:flex}
-  .finder,.cue{display:block}
-  .cue{animation:cue linear both;animation-timeline:--scene;animation-range:contain}
-  .finder{animation:finder linear both}
-  .camera{animation:camera linear both}
-  .camera svg{animation:lens linear both}
-  .upload{animation:upload linear both}
-  .upload svg{animation:send linear both}
-  .tick{animation:tick linear both}
-  .fill{animation:fill linear both}
-  .mark{animation:mark linear both}
-  .finder,.camera,.camera svg,.upload,.upload svg,.tick,.fill,.mark{animation-timeline:--scene;animation-range:contain var(--from) contain var(--to)}
-}
-}
-</style>
-<main class="scene" id="main">
-  <h1 class="vh">Provident. Sit a practice exam by hand and get it marked.</h1>
-
-  <figure class="card">
-    <div class="sheet">
-      <p class="q-head">Question 8</p>
-      <p class="alloc">2 marks</p>
-      <p class="q-text">Differentiate <i>y</i> = <i>x</i><sup>2</sup><i>e</i><sup>3<i>x</i></sup>.</p>
-      <p class="hand">u = x<sup>2</sup>, v = e<sup>3x</sup><br>u′ = 2x, v′ = 3e<sup>3x</sup><br><span class="fill"><span class="vh">Completed by Provident: </span>dy/dx = u′v + uv′<br>= 2xe<sup>3x</sup> + 3x<sup>2</sup>e<sup>3x</sup></span></p>
-      <p class="mark"><span class="vh">Mark given: </span>1/2</p>
-    </div>
-    <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="screen camera" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
-    <div class="screen upload" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
-    <figcaption class="vh">An example Maths answer, marked by Provident.</figcaption>
-  </figure>
-
-  <figure class="card">
-    <div class="sheet">
-      <p class="q-head">Question 6</p>
-      <p class="alloc">2 marks</p>
-      <p class="q-text">What do mitochondria do?</p>
-      <p class="hand">They make energy <span class="fill"><span class="vh">Completed by Provident: </span>by aerobic respiration, as ATP.</span></p>
-      <p class="mark"><span class="vh">Mark given: </span>1/2</p>
-    </div>
-    <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="screen camera" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
-    <div class="screen upload" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
-    <figcaption class="vh">An example Biology answer, marked by Provident.</figcaption>
-  </figure>
-
-  <figure class="card">
-    <div class="sheet">
-      <p class="q-head">Question 11</p>
-      <p class="alloc">2 marks</p>
-      <p class="q-text">Define acting in good faith.</p>
-      <p class="hand">Acting honestly and fairly, without <span class="nw">deceit.<span class="tick"></span></span></p>
-      <p class="mark full"><span class="vh">Mark given: </span>2/2</p>
-    </div>
-    <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="screen camera" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
-    <div class="screen upload" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
-    <figcaption class="vh">An example Legal Studies answer, marked by Provident.</figcaption>
-  </figure>
-</main>
-<p class="cue" aria-hidden="true">Scroll to see them marked</p>
-</div>
-</div>
-
-<style>
-/* The last screen: this section, the carousel and the footer sit under the bar.
-   Any height left over stays blank beneath the footer. */
-.after{--fh:5.5rem;--kb:30rem;--kx:0rem;--k:calc(var(--kb) + var(--kx));display:grid;grid-template-rows:auto auto auto;align-content:start;min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar))}
-/* Where the browser can do the sum, the fanned pages shrink on a short screen
-   so that everything still fits. */
+/* This block, the carousel and the footer are meant to fit one screen under the bar.
+   --k is the room kept for everything except the fanned pages. Where the browser
+   can do the sum, the pages shrink on a short screen to fit what is left. */
+.inside{--fh:5.5rem;--kb:30rem;--kx:0rem;--k:calc(var(--kb) + var(--kx));display:grid;justify-items:center;padding:1.875rem 5vw 0;text-align:center}
 @supports (height:min(1svh,1px)){
-  .after{--fh:max(4rem,min(6.5rem,calc(100svh - var(--k))))}
+  .inside{--fh:max(4rem,min(6.5rem,calc(100svh - var(--k))))}
 }
 .say{display:grid;justify-items:center;gap:.875rem}
 /* The carousel of curriculum cards. Every 3.5 seconds it turns one place: the card
@@ -253,7 +122,6 @@ sup{font-size:.7em;line-height:0}
 @media (prefers-reduced-motion:reduce){
   .live li:first-child{z-index:2;transform:none}
 }
-.inside{display:grid;justify-items:center;padding:1.875rem 7.5vw 0;text-align:center}
 .fan{position:relative;width:calc(var(--fh) / 1.414);height:var(--fh);margin-bottom:1.5rem}
 .cover{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:.1875rem;box-shadow:0 .25rem .75rem rgba(0,0,0,.14);transform-origin:50% 100%;text-align:left}
 .cover::before{content:"";display:block;height:17%;background:var(--brand) url(provident-logo-white.png) center / 64% auto no-repeat}
@@ -272,54 +140,50 @@ sup{font-size:.7em;line-height:0}
 .btn + .btn{margin-left:.75rem}
 .ghost{background:none;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
 .ghost:hover{background:#F4EEF5}
-/* The covers fan out as this last screen scrolls into place. Moving only. */
-@keyframes fan-left{from{transform:rotate(0deg) translateX(0)}to{transform:rotate(-13deg) translateX(-36%)}}
-@keyframes fan-right{from{transform:rotate(0deg) translateX(0)}to{transform:rotate(13deg) translateX(36%)}}
-@supports (animation-timeline:view()){
+/* The outer covers start stacked on the middle one and fan out once when the page
+   opens. Moving only. */
+@keyframes fan{from{transform:none}}
 @media (prefers-reduced-motion:no-preference){
-  .after{view-timeline:--end block}
-  .c1{animation:fan-left linear both}
-  .c3{animation:fan-right linear both}
-  .c1,.c3{animation-timeline:--end;animation-range:entry 40% entry 100%}
-}
+  .c1,.c3{animation:fan .8s .3s ease-out backwards}
 }
 .foot{padding:0 10vw;color:var(--soft)}
-.foot-in{max-width:calc(var(--card) - 1.5rem);margin:0 auto;padding-top:.5rem;padding-bottom:.75rem;font-size:.6875rem;line-height:1.25rem;text-align:left}
+.foot-in{position:relative;max-width:calc(var(--card) - 1.5rem);margin:0 auto;padding-top:.5rem;padding-bottom:.75rem;font-size:.6875rem;line-height:1.25rem;text-align:left}
 .co{letter-spacing:.03em}
 .foot ul{list-style:none;padding:0}
 .foot li{overflow-wrap:anywhere}
-.foot-in{position:relative}
 .region{position:absolute;right:-.6875rem;bottom:.125rem;display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:50%}
 .region svg{display:block}
 @media (min-height:40em){
-  .after{--kb:32.25rem}
-  .inside{padding-top:2.625rem}
+  .inside{--kb:32.25rem;padding-top:2.625rem}
   .fan{margin-bottom:1.75rem}
   .say{gap:1rem}
   .strip{padding-top:2.5rem}
 }
 @media (min-height:44em){
-  .after{--kb:35rem}
-  .inside{padding-top:3.875rem}
+  .inside{--kb:35rem;padding-top:3.875rem}
   .fan{margin-bottom:2.25rem}
   .say{gap:1.25rem}
   .strip{padding-top:3.25rem}
 }
 @media (max-width:21.24em){
-  .after{--kx:3rem}
+  .inside{--kx:3rem}
 }
 @media (max-width:19.99em){
-  .after{--kx:4.5rem}
+  .inside{--kx:4.5rem}
 }
 @media (min-width:48em) and (min-height:44em){
-  .after{--kx:1.5rem}
+  :root{--card:30rem}
+  .inside{--kx:1.5rem}
   .pitch{font-size:1.1875rem}
   .btn{font-size:1.0625rem}
 }
+@media (min-width:48em) and (min-height:52em){
+  :root{--card:34rem}
+}
 </style>
-<div class="after">
-  <section class="inside">
-    <h2 class="vh">Past papers from Provident</h2>
+<main id="main">
+  <h1 class="vh">Provident. Sit a practice exam by hand and get it marked.</h1>
+  <div class="inside">
     <div class="fan" aria-hidden="true">
       <div class="cover c1"><span class="t"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="box"></span></div>
       <div class="cover c2"><span class="t"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="box"></span></div>
@@ -329,7 +193,7 @@ sup{font-size:.7em;line-height:0}
       <p class="pitch"><span class="half"><span class="nw">Now with original</span> <span class="nw">and official*</span></span> <span class="half"><span class="nw">past exam questions</span> <span class="nw">for Aussie students</span></span></p>
       <p class="acts"><a class="btn" href="#">Sign up</a><a class="btn ghost" href="#">Learn more</a></p>
     </div>
-  </section>
+  </div>
   <div class="strip">
     <div class="strip-track">
       <ul aria-hidden="true">
@@ -364,20 +228,20 @@ sup{font-size:.7em;line-height:0}
       </ul>
     </div>
   </div>
-  <footer class="foot">
-    <div class="foot-in">
-      <p class="co">PROVIDENT MARKING PROPRIETARY LIMITED<br>ABN 26 701 441 625</p>
-      <ul>
-        <li><a href="#">Terms of Use</a></li>
-        <li><a href="#">Privacy Policy</a></li>
-        <li>Contact: <a href="mailto:enquiries@providentmarking.com.au">enquiries@providentmarking.com.au</a></li>
-      </ul>
-      <a class="region" href="#" aria-label="Change region">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.600-3.8-9S9.500 5.600 12 3z"/></svg>
-      </a>
-    </div>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p class="co">PROVIDENT MARKING PROPRIETARY LIMITED<br>ABN 26 701 441 625</p>
+    <ul>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li>Contact: <a href="mailto:enquiries@providentmarking.com.au">enquiries@providentmarking.com.au</a></li>
+    </ul>
+    <a class="region" href="#" aria-label="Change region">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.600-3.8-9S9.500 5.600 12 3z"/></svg>
+    </a>
+  </div>
+</footer>
 
 </body>
 </html>
