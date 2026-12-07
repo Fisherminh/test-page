@@ -12,15 +12,15 @@
 /* Plan: one short page. A purple bar and band, with three fanned pages of questions
    hanging over the band's lower edge. One sentence and two buttons. The carousel of
    curriculums. Then the footer, on the pale ground of the page. No JavaScript.
-   Georgia throughout.
+   Georgia throughout, in the four sizes --t1 to --t4.
    The page is a column that fills the screen: up to 42rem tall on a phone, the whole
    window on a tablet or computer. Whatever height the other parts leave goes to the
    block with the sentence and buttons. On a window as wide as a MacBook's the band
    under the bar is pale and the footer is one row. */
-:root{color-scheme:light;--paper:#FFFFFF;--tint:#F3F0F5;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--brand:#53225C;--focus:#202D85;--card:26rem;--bar:3.5rem;--side:.5rem;--serif:Georgia,"Noto Serif",serif}
+:root{color-scheme:light;--paper:#FFFFFF;--tint:#F3F0F5;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--brand:#53225C;--focus:#202D85;--card:26rem;--bar:3.5rem;--side:.5rem;--serif:Georgia,"Noto Serif",serif;--t1:.75rem;--t2:.875rem;--t3:1rem;--t4:1.5rem}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{display:flex;flex-direction:column;min-height:min(100svh,42rem);margin:0;background:var(--tint);color:var(--ink);font:1.125rem/1.5 var(--serif)}
+body{display:flex;flex-direction:column;min-height:min(100svh,42rem);margin:0;background:var(--tint);color:var(--ink);font:var(--t3)/1.5 var(--serif)}
 h1,p,ul{margin:0}
 a{color:inherit;text-underline-offset:.18em}
 a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -76,7 +76,7 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
     :root{--fh:clamp(9.5rem,min(calc((100svh - 32.5rem) / 1.14),38vw),22rem)}
   }
   @media (min-width:64em){
-    :root{--fh:clamp(6.5rem,min(calc((100svh - 30.25rem) / 1.14),22vw),17rem)}
+    :root{--fh:clamp(6.5rem,min(calc((100svh - 29.25rem) / 1.14),22vw),13.5rem)}
   }
 }
 main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
@@ -99,11 +99,16 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
    padding clears the pages that hang below the band: the outer two dip about 0.14 of
    --fh lower than the middle one. */
 .say{display:flex;flex:1 0 auto;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--fh) * 1.14 - 2.125rem) 5vw 0;text-align:center}
-.pitch{max-width:22em;font-size:1rem;font-size:clamp(1rem,4.6vw,1.125rem);font-weight:400;line-height:1.4}
+/* The sentence is a size smaller on a phone under 22.5rem wide, so that each half
+   still fits on one line of a screen 20rem wide. */
+.pitch{max-width:22em;font-size:var(--t2);font-weight:400;line-height:1.3}
+@media (min-width:22.5em){
+  .pitch{font-size:var(--t3)}
+}
 /* Each half of the sentence is its own line, at every size. */
 .half{display:block}
-.acts{display:flex;justify-content:center;margin-top:1rem}
-.btn{display:block;padding:.625rem 1.625rem;background:var(--brand);color:#fff;border-radius:62.5rem;font-size:.9375rem;font-size:clamp(.9375rem,4.3vw,1.0625rem);line-height:1.4;text-align:center;text-decoration:none}
+.acts{display:flex;justify-content:center;margin-top:.75rem}
+.btn{display:block;padding:.5rem 1.125rem;background:var(--brand);color:#fff;border-radius:62.5rem;font-size:var(--t2);line-height:1.4;text-align:center;text-decoration:none}
 .btn:hover{background:#6A2E75}
 .btn + .btn{margin-left:.75rem}
 .ghost{background:none;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
@@ -117,27 +122,29 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
 .strip{--p:calc(var(--w) * .6 + var(--g));--d:calc(var(--w) * .29);--e:calc(var(--w) * .38);overflow:hidden;padding:2rem 0 1.25rem}
 .strip-track{display:flex;margin-left:50%;transform:translateX(calc(-1 * (8 * var(--p) + var(--w) / 2)))}
 .strip ul{display:flex;flex:none;list-style:none;padding:0}
-.strip li{position:relative;z-index:1;display:flex;flex:none;flex-direction:column;justify-content:space-between;overflow:hidden;width:var(--w);margin-right:calc(var(--p) - var(--w));padding:.5625rem 1rem .625rem;background:var(--c);border-radius:.5rem;color:var(--t,#000);text-align:left;transform:translateX(var(--e)) scale(.6)}
+.strip li{position:relative;z-index:1;display:flex;flex:none;flex-direction:column;justify-content:space-between;overflow:hidden;width:var(--w);margin-right:calc(var(--p) - var(--w));padding:.5625rem 1rem .625rem;background:var(--c);border-radius:.5rem;color:#fff;text-align:left;transform:translateX(var(--e)) scale(.6)}
 /* At rest the first card of the middle set is in the middle. */
 .strip ul:first-child li{transform:translateX(calc(-1 * var(--e))) scale(.6)}
 .strip ul:first-child li:last-child{transform:translateX(calc(-1 * var(--d))) scale(.78)}
 .live li:first-child{z-index:2;transform:none}
 .live li:nth-child(2){transform:translateX(var(--d)) scale(.78)}
-.strip li::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:url(provident-logo.png) center / 112% auto no-repeat;opacity:.11;pointer-events:none}
-.strip li:nth-child(8)::after{background-image:url(provident-logo-white.png);opacity:.2}
-.strip li:nth-child(1){--c:#FF5EC4}
-.strip li:nth-child(2){--c:#B68400}
-.strip li:nth-child(3){--c:#B8B8FF}
-.strip li:nth-child(4){--c:#B5D1CC}
-.strip li:nth-child(5){--c:#FFE600}
-.strip li:nth-child(6){--c:#C2612C}
-.strip li:nth-child(7){--c:#00D973}
-.strip li:nth-child(8){--c:#0057BA;--t:#fff}
+.strip li::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:url(provident-logo.png) center / 112% auto no-repeat;opacity:.2;pointer-events:none}
+/* Seven deep cards carry white words. The yellow card is too light for them: its
+   words are black and the logo behind them fainter. */
+.strip li:nth-child(1){--c:#CC1A97}
+.strip li:nth-child(2){--c:#E81900}
+.strip li:nth-child(3){--c:#C74300}
+.strip li:nth-child(4){--c:#FFE600;color:#000}
+.strip li:nth-child(4)::after{opacity:.11}
+.strip li:nth-child(5){--c:#1B8E13}
+.strip li:nth-child(6){--c:#008AA1}
+.strip li:nth-child(7){--c:#0057BA}
+.strip li:nth-child(8){--c:#0024CC}
 .nm,.st{position:relative;z-index:1}
-.nm{display:block;font-size:1.5rem;line-height:1.2}
+.nm{display:block;font-size:var(--t4);line-height:1.2}
 .st{display:flex;margin-top:.375rem}
-.st span{flex:1;font-size:.8125rem;line-height:1.3}
-.st b{display:block;font-size:1.375rem;line-height:1.15}
+.st span{flex:1;font-size:var(--t1);line-height:1.3}
+.st b{display:block;font-size:var(--t4);line-height:1.15}
 @media (min-width:30.6em){
   :root{--w:var(--card)}
 }
@@ -181,7 +188,7 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
    menu icon and its globe ends level with the sign-in icon: the drawing in each of
    those icons starts .875rem inside its box. */
 .foot{color:var(--soft)}
-.foot-in{position:relative;padding:.875rem calc(var(--side) + .875rem);font-size:.6875rem;line-height:1.65}
+.foot-in{position:relative;padding:.875rem calc(var(--side) + .875rem);font-size:var(--t1);line-height:1.65}
 .co{letter-spacing:.03em}
 .foot ul{display:flex;flex-wrap:wrap;list-style:none;padding:0}
 .foot li{margin-right:1.25rem}
@@ -196,9 +203,9 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
   .stage{height:6.5rem}
   .fan{top:2.5rem}
   .say{padding-top:calc(var(--fh) * 1.14 - 3.25rem)}
-  .pitch{max-width:none;font-size:1.625rem;line-height:1.3}
+  .pitch{max-width:none;font-size:var(--t4)}
   .acts{margin-top:1.375rem}
-  .btn{padding:.75rem 2rem;font-size:1.125rem}
+  .btn{padding:.625rem 1.625rem;font-size:var(--t3)}
   .strip{padding:2.5rem 0 1.75rem}
 }
 /* The carousel's cards widen when the window is both wide and tall. */
@@ -209,15 +216,15 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
   :root{--card:34rem}
 }
 /* 64rem wide, a MacBook or a tablet on its side: the band turns pale and the footer
-   becomes one row. The band and the carousel's padding are a little tighter than on
-   a tablet, because these windows are short. */
+   becomes one row. The band reaches 0.42 of the way down the pages, whatever their
+   size. The carousel's padding is smaller than on a tablet, because these windows
+   are short. */
 @media (min-width:64em){
-  .stage{height:5.5rem;background:var(--tint)}
+  .stage{height:calc(2rem + var(--fh) * .42);background:var(--tint)}
   .fan{top:2rem}
-  .say{padding-top:calc(var(--fh) * 1.14 - 2.75rem)}
-  .pitch{font-size:1.75rem}
+  .say{padding-top:calc(var(--fh) * .72 + .75rem)}
   .strip{padding:2rem 0 1.25rem}
-  .foot-in{display:flex;align-items:center;padding-top:1.125rem;padding-bottom:1.125rem;font-size:.75rem}
+  .foot-in{display:flex;align-items:center;padding-top:1.125rem;padding-bottom:1.125rem}
   .foot ul{flex-wrap:nowrap;margin-left:auto}
   .foot li:last-child{flex-basis:auto}
   .region{position:static;margin-left:.5rem}
@@ -232,7 +239,7 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
     </div>
   </div>
   <div class="say">
-    <h1 class="pitch"><span class="half"><span class="nw">Now with original</span> <span class="nw">and official*</span></span> <span class="half"><span class="nw">past exam questions</span> <span class="nw">for Aussie students</span></span></h1>
+    <h1 class="pitch"><span class="half"><span class="nw">Now with original</span> <span class="nw">and official</span></span> <span class="half"><span class="nw">past exam questions</span> <span class="nw">for Aussie students.</span></span></h1>
     <p class="acts"><a class="btn" href="#">Sign up</a><a class="btn ghost" href="#">Learn more</a></p>
   </div>
   <div class="strip">
