@@ -9,17 +9,18 @@
 <title>Provident home page</title>
 <meta name="description" content="Sit a practice exam by hand, photograph your pages, and get them marked.">
 <style>
-/* Plan: one short page. A purple bar and band, with three fanned pages of questions
-   hanging over the band's lower edge. One sentence and two buttons. The carousel of
-   curriculums. Then the footer, on the pale ground of the page. No JavaScript.
-   Georgia throughout, in the four sizes --t1 to --t4. The sentence on a phone has a
-   size of its own, --lead, which grows with the screen's width.
-   The page is a column that fills the screen: up to 42rem tall on a phone, the whole
-   window on a tablet or computer. Whatever height the other parts leave goes to the
-   block with the sentence and buttons. On a window as wide as a MacBook's the band
-   under the bar is pale, the footer is one row, and a third of that height goes to
-   the band instead. */
-:root{color-scheme:light;--paper:#FFFFFF;--tint:#F3F0F5;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--brand:#53225C;--focus:#202D85;--card:26rem;--bar:3.5rem;--side:.5rem;--serif:Georgia,"Noto Serif",serif;--t1:.75rem;--t2:.875rem;--t3:1rem;--t4:1.5rem}
+/* THE FRAME: colours, type, the bar, the buttons and the footer.
+   Georgia throughout, in four sizes. The page is a column that fills the screen, with
+   the footer on the pale ground at its foot. No JavaScript.
+   --brand is repeated in the theme-color line above. --tap is the box of each icon in
+   the bar, and --inset is how far inside that box its drawing starts. */
+:root{
+  color-scheme:light;
+  --paper:#FFFFFF;--tint:#F3F0F5;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--focus:#202D85;
+  --brand:#53225C;--brand-hover:#6A2E75;--brand-wash:#F4EEF5;
+  --serif:Georgia,"Noto Serif",serif;--t1:.75rem;--t2:.875rem;--t3:1rem;--t4:1.5rem;
+  --bar:3.5rem;--side:.5rem;--tap:3rem;--inset:.875rem;
+}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{display:flex;flex-direction:column;min-height:min(100svh,42rem);margin:0;background:var(--tint);color:var(--ink);font:var(--t3)/1.5 var(--serif)}
@@ -27,117 +28,115 @@ h1,p,ul{margin:0}
 a{color:inherit;text-underline-offset:.18em}
 a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.nw{white-space:nowrap}
-</style>
-</head>
-<body>
-
-<style>
 .skip:focus{position:static;width:auto;height:auto;clip:auto}
-/* --side is the bar's padding at each end. The purple runs the full width, but on a wide
-   window the padding grows so that the two icons stay within 72rem. The footer uses
-   --side too, so that its two ends line up with the icons. */
-.bar{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:3rem 1fr 3rem;align-items:center;height:var(--bar);padding:0 var(--side);background:var(--brand);color:#fff}
-.bar a{display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:50%}
-.bar a:focus-visible{outline-color:#fff;outline-offset:-3px}
-.bar .brand{justify-self:center;width:auto;height:auto;border-radius:0}
+
+/* The bar. --side is its padding at each end, which the footer shares so that the two
+   line up. On a window wider than 72rem the padding grows, to keep the icons within
+   the middle 72rem. A wide window that is short keeps the phone's bar. */
+.bar{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:var(--tap) 1fr var(--tap);align-items:center;height:var(--bar);padding:0 var(--side);background:var(--brand);color:var(--paper)}
+.bar a:not(.brand){display:flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);border-radius:50%}
+.bar a:focus-visible{outline-color:var(--paper);outline-offset:-3px}
 .bar svg{display:block}
+.brand{justify-self:center}
 .brand img{display:block;width:8.5rem;height:auto}
 @media (min-width:48em){
-  :root{--bar:4rem;--side:max(1.5rem,calc(50% - 34.5rem))}
+  :root{--bar:4rem;--side:max(1.5rem,calc((100% - 72rem) / 2 + 1.5rem))}
   .brand img{width:10rem}
 }
 @media (min-width:48em) and (max-height:39.99em){
   :root{--bar:3.5rem}
 }
-</style>
-<a class="vh skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a href="#" aria-label="Menu">
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </a>
-  <a class="brand" href="#"><img src="provident-logo-white.png" alt="Provident" width="600" height="170"></a>
-  <a href="#" aria-label="Sign in">
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
-  </a>
-</header>
 
-<style>
-/* --w is the width of the carousel's front card and --g the gap either side of it.
-   --fh is the height of one fanned page. Where the browser can do the sum, the pages
-   shrink on a short screen and on a narrow one. The page's height is 1.14 times --fh
-   plus the rem figure, which is the room kept for everything that is stacked with
-   the pages. The three sums are for a phone, an upright tablet, and a wide window.
-   --lead is the size of the sentence on a phone: 4.5 hundredths of the screen's width,
-   so that each half stays on one line in Georgia and in Android's wider Noto Serif,
-   and no more than 1.25rem. */
-:root{--w:85vw;--g:.75rem;--fh:6rem;--lead:4.5vw}
-@media (min-width:27.8em){
-  :root{--lead:1.25rem}
-}
-@media (min-width:40em) and (min-height:44em),(min-width:64em){
-  :root{--fh:13rem}
-}
-@supports (height:min(1svh,1px)){
-  :root{--fh:clamp(4.5rem,min(calc((100svh - 29rem) / 1.14),42vw),9.5rem)}
-  @media (min-width:40em) and (min-height:44em),(min-width:64em){
-    :root{--fh:clamp(9.5rem,min(calc((100svh - 32.5rem) / 1.14),38vw),22rem)}
-  }
-  @media (min-width:64em){
-    :root{--fh:clamp(6.5rem,min(calc((100svh - 29.25rem) / 1.14),22vw),13.5rem)}
-  }
-}
-main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
-/* A purple band under the bar. The fanned pages start part-way down it and hang over
-   its lower edge. */
-.stage{position:relative;height:5rem;background:var(--brand)}
-.fan{position:absolute;top:2.125rem;left:50%;width:calc(var(--fh) / 1.414);height:var(--fh);margin-left:calc(var(--fh) / -2.828)}
-.page{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:.1875rem;box-shadow:0 .25rem .75rem rgba(0,0,0,.14);transform-origin:50% 100%}
-.page svg{display:block;width:100%;height:100%}
-.c1{z-index:3;transform:rotate(-13deg) translateX(-36%)}
-.c2{z-index:2}
-.c3{z-index:1;transform:rotate(13deg) translateX(36%)}
-/* The outer pages start stacked on the middle one and fan out once when the page
-   opens. Moving only. */
-@keyframes fan{from{transform:none}}
-@media (prefers-reduced-motion:no-preference){
-  .c1,.c3{animation:fan .8s .3s ease-out backwards}
-}
-/* The sentence and buttons. The top padding ends at the lowest corner of the pages
-   that hang below the band: the outer two dip about 0.14 of --fh lower than the
-   middle one. .slot is the space from there down to the buttons, with the sentence
-   in its middle. It is at least 3.75rem tall, or 4rem on a screen 22.5rem wide,
-   and shares any spare height equally with the space under the buttons. */
-.say{display:flex;flex:1 0 auto;flex-direction:column;align-items:center;padding:calc(var(--fh) * 1.14 - 2.875rem) 5vw 0;text-align:center}
-.say::after{content:"";flex:1 0 0px}
-.slot{display:flex;flex:1 0 3.75rem;align-items:center}
-@media (min-width:22.5em){
-  .slot{flex-basis:4rem}
-}
-.pitch{max-width:22em;font-size:var(--lead);font-weight:400;line-height:1.3}
-/* Each half of the sentence is its own line, at every size. */
-.half{display:block}
-.acts{display:flex;justify-content:center}
-.btn{display:block;padding:.5rem 1.125rem;background:var(--brand);color:#fff;border-radius:62.5rem;font-size:var(--t2);line-height:1.4;text-align:center;text-decoration:none}
-.btn:hover{background:#6A2E75}
+/* The buttons, larger on a tablet or computer. */
+.btn{display:block;padding:.5rem 1.125rem;background:var(--brand);color:var(--paper);border-radius:62.5rem;font-size:var(--t2);line-height:1.4;text-align:center;text-decoration:none}
+.btn:hover{background:var(--brand-hover)}
 .btn + .btn{margin-left:.75rem}
 .ghost{background:none;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
-.ghost:hover{background:#F4EEF5}
-/* The carousel of curriculum cards. Every 3.5 seconds it turns one place: the card
-   in the middle shrinks away to the left and the next one grows into the middle.
-   Cards come in three sizes: full size in the middle, 0.78 one place either side,
-   and 0.6 beyond that. --p is the distance from one card to the next at the smallest
-   size; --d and --e push the two nearest cards and the rest outward, so that every
-   gap is --g. Moving and resizing by transform only. */
-.strip{--p:calc(var(--w) * .6 + var(--g));--d:calc(var(--w) * .29);--e:calc(var(--w) * .38);overflow:hidden;padding:2rem 0 1.25rem}
+.ghost:hover{background:var(--brand-wash)}
+@media (min-width:40em) and (min-height:44em),(min-width:64em){
+  .btn{padding:.625rem 1.625rem;font-size:var(--t3)}
+}
+
+/* The footer. Its text starts level with the menu icon's bars and its globe ends level
+   with the sign-in icon. It is one row on a window as wide as a MacBook's. */
+.foot{color:var(--soft)}
+.foot-in{position:relative;padding:.875rem calc(var(--side) + var(--inset));font-size:var(--t1);line-height:1.65}
+.company{letter-spacing:.03em}
+.foot ul{display:flex;flex-wrap:wrap;list-style:none;padding:0}
+.foot li{margin-right:1.25rem}
+.foot li:last-child{flex-basis:100%;margin-right:0;overflow-wrap:anywhere}
+.region{position:absolute;right:calc(var(--side) + var(--inset));bottom:.25rem;display:flex;align-items:center;justify-content:flex-end;width:2.75rem;height:2.75rem;border-radius:50%}
+.region svg{display:block}
+@media (min-width:64em){
+  .foot-in{display:flex;align-items:center;padding-top:1.125rem;padding-bottom:1.125rem}
+  .foot ul{flex-wrap:nowrap;margin-left:auto}
+  .foot li:last-child{flex-basis:auto}
+  .region{position:static;margin-left:.5rem}
+}
+
+/* THE HOME PAGE: a band with three fanned pages hanging over its lower edge, one
+   sentence and two buttons, and the carousel of curriculums.
+   --fh is the height of one fanned page. The outer two dip lower than the middle one,
+   so the fan is --drop times --fh tall. --band is the band's height and --fan-top is
+   how far down it the pages start. --clear is the space kept under the pages and
+   --room the least height between them and the buttons.
+   --lead is the size of the sentence on a phone. It follows the screen's width, so that
+   each half stays on one line in Georgia and in Android's wider Noto Serif.
+   --w is the width of the carousel's front card, --card the most it may be, and --g
+   the gap either side of it. */
+:root{--fh:6rem;--drop:1.14;--band:5rem;--fan-top:2.125rem;--clear:0rem;--room:3.75rem;--lead:clamp(var(--t2),4.5vw,1.25rem);--w:85vw;--card:26rem;--g:.75rem}
+main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
+.stage{position:relative;height:var(--band);background:var(--brand)}
+.fan{position:absolute;top:var(--fan-top);left:50%;width:calc(var(--fh) / 1.414);height:var(--fh);margin-left:calc(var(--fh) / 1.414 / -2)}
+.page{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:.1875rem;box-shadow:0 .25rem .75rem rgba(0,0,0,.14);color:var(--brand);transform-origin:50% 100%}
+.page svg{display:block;width:100%;height:100%}
+.page:first-child{z-index:3;transform:rotate(-13deg) translateX(-36%)}
+.page:nth-child(2){z-index:2}
+.page:last-child{z-index:1;transform:rotate(13deg) translateX(36%)}
+/* The outer pages start stacked on the middle one and fan out once. */
+@keyframes fan{from{transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .page:first-child,.page:last-child{animation:fan .8s .3s ease-out backwards}
+}
+
+/* The sentence and buttons. The top padding ends --clear below the lowest corner of
+   the pages. On a phone .slot is the space from there down to the buttons, with the
+   sentence in its middle, and it shares any spare height equally with the space under
+   the buttons. Each half of the sentence is its own line. */
+.say{display:flex;flex:1 0 auto;flex-direction:column;align-items:center;padding:calc(var(--fh) * var(--drop) - var(--band) + var(--fan-top) + var(--clear)) 5vw 0;text-align:center}
+.say::after{content:"";flex:1 0 0px}
+.slot{display:flex;flex:1 0 var(--room);align-items:center}
+.pitch{font-size:var(--lead);font-weight:400;line-height:1.3}
+.half{display:block}
+.nw{white-space:nowrap}
+.acts{display:flex;justify-content:center}
+
+/* The carousel. It turns one place at a time: the front card shrinks away to the left
+   and the next one grows into the middle. Cards are full size at the front, --mid one
+   place either side and --small beyond that. --p is the distance from one card to
+   the next at the smallest size; --d and --e push the nearest cards and the rest
+   outward by what the bigger cards gain, so that every gap stays --g. The five places
+   a card can rest in are named below. Moving and resizing by transform only, so that
+   the motion can run off the main thread. */
+.strip{
+  --mid:.78;--small:.6;
+  --p:calc(var(--w) * var(--small) + var(--g));
+  --d:calc(var(--w) * ((1 - var(--small)) / 2 + (var(--mid) - var(--small)) / 2));
+  --e:calc(var(--w) * ((1 - var(--small)) / 2 + var(--mid) - var(--small)));
+  --front:translateX(0) scale(1);
+  --left:translateX(calc(-1 * var(--d))) scale(var(--mid));--right:translateX(var(--d)) scale(var(--mid));
+  --far-left:translateX(calc(-1 * var(--e))) scale(var(--small));--far-right:translateX(var(--e)) scale(var(--small));
+  overflow:hidden;padding:2rem 0 1.25rem;
+}
+/* The track holds the eight cards three times over, so that there is always a card to
+   either side. At rest the first card of the middle set is at the front. */
 .strip-track{display:flex;margin-left:50%;transform:translateX(calc(-1 * (8 * var(--p) + var(--w) / 2)))}
 .strip ul{display:flex;flex:none;list-style:none;padding:0}
-.strip li{position:relative;z-index:1;display:flex;flex:none;flex-direction:column;justify-content:space-between;overflow:hidden;width:var(--w);margin-right:calc(var(--p) - var(--w));padding:.5625rem 1rem .625rem;background:var(--c);border-radius:.5rem;color:#fff;text-align:left;transform:translateX(var(--e)) scale(.6)}
-/* At rest the first card of the middle set is in the middle. */
-.strip ul:first-child li{transform:translateX(calc(-1 * var(--e))) scale(.6)}
-.strip ul:first-child li:last-child{transform:translateX(calc(-1 * var(--d))) scale(.78)}
-.live li:first-child{z-index:2;transform:none}
-.live li:nth-child(2){transform:translateX(var(--d)) scale(.78)}
+.strip li{position:relative;display:flex;flex:none;flex-direction:column;justify-content:space-between;overflow:hidden;width:var(--w);margin-right:calc(var(--p) - var(--w));padding:.5625rem 1rem .625rem;background:var(--c);border-radius:.5rem;color:var(--paper);text-align:left;transform:var(--far-right)}
+.prev li{transform:var(--far-left)}
+.prev li:last-child{transform:var(--left)}
+.live li:first-child{transform:var(--front)}
+.live li:nth-child(2){transform:var(--right)}
 .strip li::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:url(provident-logo.png) center / 112% auto no-repeat;opacity:.2;pointer-events:none}
 /* Seven deep cards carry white words. The yellow card is too light for them: its
    words are black and the logo behind them fainter. */
@@ -150,15 +149,17 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
 .strip li:nth-child(6){--c:#008AA1}
 .strip li:nth-child(7){--c:#0057BA}
 .strip li:nth-child(8){--c:#0024CC}
-.nm,.st{position:relative;z-index:1}
-.nm{display:block;font-size:var(--t4);line-height:1.2}
-.st{display:flex;margin-top:.375rem}
-.st span{flex:1;font-size:var(--t1);line-height:1.3}
-.st b{display:block;font-size:var(--t4);line-height:1.15}
-@media (min-width:30.6em){
-  :root{--w:var(--card)}
-}
-@keyframes turn{
+.name,.stats{position:relative;z-index:1}
+.name{display:block;font-size:var(--t4);line-height:1.2}
+.stats{display:flex;margin-top:.375rem}
+.stats span{flex:1;font-size:var(--t1);line-height:1.3}
+.stats b{display:block;font-size:var(--t4);line-height:1.15}
+/* One turn of all eight cards takes 28 seconds. Each eighth of it is a rest of three
+   seconds and a move of half a second, which is the last 1.8 of every 12.5 in the
+   100. "track" slides the whole row. Each card that is ever at the front or beside it
+   has its own path: the eight of the middle set, the last of the set before, and the
+   first two of the set after. */
+@keyframes track{
 0%,10.7%{transform:translateX(calc(-1 * (8 * var(--p) + var(--w) / 2)))}
 12.5%,23.2%{transform:translateX(calc(-1 * (9 * var(--p) + var(--w) / 2)))}
 25%,35.7%{transform:translateX(calc(-1 * (10 * var(--p) + var(--w) / 2)))}
@@ -169,57 +170,55 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
 87.5%,98.2%{transform:translateX(calc(-1 * (15 * var(--p) + var(--w) / 2)))}
 100%{transform:translateX(calc(-1 * (16 * var(--p) + var(--w) / 2)))}
 }
-@keyframes fl{0%,10.7%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}12.5%,100%{z-index:1;transform:translateX(calc(-1 * var(--e))) scale(.6)}}
-@keyframes f0{0%,10.7%{z-index:2;transform:translateX(0) scale(1)}12.5%,23.2%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}25%,100%{z-index:1;transform:translateX(calc(-1 * var(--e))) scale(.6)}}
-@keyframes f1{0%,10.7%{z-index:1;transform:translateX(var(--d)) scale(.78)}12.5%,23.2%{z-index:2;transform:translateX(0) scale(1)}25%,35.7%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}37.5%,100%{z-index:1;transform:translateX(calc(-1 * var(--e))) scale(.6)}}
-@keyframes f2{0%,10.7%{z-index:1;transform:translateX(var(--e)) scale(.6)}12.5%,23.2%{z-index:1;transform:translateX(var(--d)) scale(.78)}25%,35.7%{z-index:2;transform:translateX(0) scale(1)}37.5%,48.2%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}50%,100%{z-index:1;transform:translateX(calc(-1 * var(--e))) scale(.6)}}
-@keyframes f3{0%,23.2%{z-index:1;transform:translateX(var(--e)) scale(.6)}25%,35.7%{z-index:1;transform:translateX(var(--d)) scale(.78)}37.5%,48.2%{z-index:2;transform:translateX(0) scale(1)}50%,60.7%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}62.5%,100%{z-index:1;transform:translateX(calc(-1 * var(--e))) scale(.6)}}
-@keyframes f4{0%,35.7%{z-index:1;transform:translateX(var(--e)) scale(.6)}37.5%,48.2%{z-index:1;transform:translateX(var(--d)) scale(.78)}50%,60.7%{z-index:2;transform:translateX(0) scale(1)}62.5%,73.2%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}75%,100%{z-index:1;transform:translateX(calc(-1 * var(--e))) scale(.6)}}
-@keyframes f5{0%,48.2%{z-index:1;transform:translateX(var(--e)) scale(.6)}50%,60.7%{z-index:1;transform:translateX(var(--d)) scale(.78)}62.5%,73.2%{z-index:2;transform:translateX(0) scale(1)}75%,85.7%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}87.5%,100%{z-index:1;transform:translateX(calc(-1 * var(--e))) scale(.6)}}
-@keyframes f6{0%,60.7%{z-index:1;transform:translateX(var(--e)) scale(.6)}62.5%,73.2%{z-index:1;transform:translateX(var(--d)) scale(.78)}75%,85.7%{z-index:2;transform:translateX(0) scale(1)}87.5%,98.2%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}100%{z-index:1;transform:translateX(calc(-1 * var(--e))) scale(.6)}}
-@keyframes f7{0%,73.2%{z-index:1;transform:translateX(var(--e)) scale(.6)}75%,85.7%{z-index:1;transform:translateX(var(--d)) scale(.78)}87.5%,98.2%{z-index:2;transform:translateX(0) scale(1)}100%{z-index:1;transform:translateX(calc(-1 * var(--d))) scale(.78)}}
-@keyframes fn{0%,85.7%{z-index:1;transform:translateX(var(--e)) scale(.6)}87.5%,98.2%{z-index:1;transform:translateX(var(--d)) scale(.78)}100%{z-index:2;transform:translateX(0) scale(1)}}
-@keyframes fn2{0%,98.2%{z-index:1;transform:translateX(var(--e)) scale(.6)}100%{z-index:1;transform:translateX(var(--d)) scale(.78)}}
+@keyframes before8{0%,10.7%{transform:var(--left)}12.5%,100%{transform:var(--far-left)}}
+@keyframes card1{0%,10.7%{transform:var(--front)}12.5%,23.2%{transform:var(--left)}25%,100%{transform:var(--far-left)}}
+@keyframes card2{0%,10.7%{transform:var(--right)}12.5%,23.2%{transform:var(--front)}25%,35.7%{transform:var(--left)}37.5%,100%{transform:var(--far-left)}}
+@keyframes card3{0%,10.7%{transform:var(--far-right)}12.5%,23.2%{transform:var(--right)}25%,35.7%{transform:var(--front)}37.5%,48.2%{transform:var(--left)}50%,100%{transform:var(--far-left)}}
+@keyframes card4{0%,23.2%{transform:var(--far-right)}25%,35.7%{transform:var(--right)}37.5%,48.2%{transform:var(--front)}50%,60.7%{transform:var(--left)}62.5%,100%{transform:var(--far-left)}}
+@keyframes card5{0%,35.7%{transform:var(--far-right)}37.5%,48.2%{transform:var(--right)}50%,60.7%{transform:var(--front)}62.5%,73.2%{transform:var(--left)}75%,100%{transform:var(--far-left)}}
+@keyframes card6{0%,48.2%{transform:var(--far-right)}50%,60.7%{transform:var(--right)}62.5%,73.2%{transform:var(--front)}75%,85.7%{transform:var(--left)}87.5%,100%{transform:var(--far-left)}}
+@keyframes card7{0%,60.7%{transform:var(--far-right)}62.5%,73.2%{transform:var(--right)}75%,85.7%{transform:var(--front)}87.5%,98.2%{transform:var(--left)}100%{transform:var(--far-left)}}
+@keyframes card8{0%,73.2%{transform:var(--far-right)}75%,85.7%{transform:var(--right)}87.5%,98.2%{transform:var(--front)}100%{transform:var(--left)}}
+@keyframes after1{0%,85.7%{transform:var(--far-right)}87.5%,98.2%{transform:var(--right)}100%{transform:var(--front)}}
+@keyframes after2{0%,98.2%{transform:var(--far-right)}100%{transform:var(--right)}}
 @media (prefers-reduced-motion:no-preference){
-  .strip-track{animation:turn 28s ease-in-out infinite}
-  .strip ul:first-child li:last-child{animation:fl 28s ease-in-out infinite}
-  .live li:nth-child(1){animation:f0 28s ease-in-out infinite}
-  .live li:nth-child(2){animation:f1 28s ease-in-out infinite}
-  .live li:nth-child(3){animation:f2 28s ease-in-out infinite}
-  .live li:nth-child(4){animation:f3 28s ease-in-out infinite}
-  .live li:nth-child(5){animation:f4 28s ease-in-out infinite}
-  .live li:nth-child(6){animation:f5 28s ease-in-out infinite}
-  .live li:nth-child(7){animation:f6 28s ease-in-out infinite}
-  .live li:nth-child(8){animation:f7 28s ease-in-out infinite}
-  .next li:first-child{animation:fn 28s ease-in-out infinite}
-  .next li:nth-child(2){animation:fn2 28s ease-in-out infinite}
+  .strip-track,.strip li{animation:28s ease-in-out infinite}
+  .strip-track{animation-name:track}
+  .prev li:last-child{animation-name:before8}
+  .live li:nth-child(1){animation-name:card1}
+  .live li:nth-child(2){animation-name:card2}
+  .live li:nth-child(3){animation-name:card3}
+  .live li:nth-child(4){animation-name:card4}
+  .live li:nth-child(5){animation-name:card5}
+  .live li:nth-child(6){animation-name:card6}
+  .live li:nth-child(7){animation-name:card7}
+  .live li:nth-child(8){animation-name:card8}
+  .next li:first-child{animation-name:after1}
+  .next li:nth-child(2){animation-name:after2}
 }
-/* The footer sits on the page's pale ground. Its text starts level with the bars of the
-   menu icon and its globe ends level with the sign-in icon: the drawing in each of
-   those icons starts .875rem inside its box. */
-.foot{color:var(--soft)}
-.foot-in{position:relative;padding:.875rem calc(var(--side) + .875rem);font-size:var(--t1);line-height:1.65}
-.co{letter-spacing:.03em}
-.foot ul{display:flex;flex-wrap:wrap;list-style:none;padding:0}
-.foot li{margin-right:1.25rem}
-.foot li:last-child{flex-basis:100%;margin-right:0;overflow-wrap:anywhere}
-.region{position:absolute;right:calc(var(--side) + .875rem);bottom:.25rem;display:flex;align-items:center;justify-content:flex-end;width:2.75rem;height:2.75rem;border-radius:50%}
-.region svg{display:block}
+
+/* THE HOME PAGE AT EACH SIZE OF WINDOW.
+   A phone a little wider than the narrowest has more room for the sentence, and from
+   the width where 85vw reaches --card the front card stops growing. */
+@media (min-width:22.5em){
+  :root{--room:4rem}
+}
+@media (min-width:30.6em){
+  :root{--w:var(--card)}
+}
 /* A window at least 40rem wide and 44rem tall, such as an upright tablet, or any
    window 64rem wide: the page fills the window and its parts are scaled up. The
-   sentence sits 1.375rem above the buttons, and the two together sit in the middle
-   of the height they are given. A wide but short window, such as a phone on its
-   side, keeps the phone layout. */
+   sentence sits just above the buttons, and the two together sit in the middle of
+   the height they are given. A wide but short window, such as a phone on its side,
+   keeps the phone layout. */
 @media (min-width:40em) and (min-height:44em),(min-width:64em){
+  :root{--fh:13rem;--band:6.5rem;--fan-top:2.5rem;--clear:.75rem}
   body{min-height:100svh}
-  .stage{height:6.5rem}
-  .fan{top:2.5rem}
-  .say{justify-content:center;padding-top:calc(var(--fh) * 1.14 - 3.25rem)}
+  .say{justify-content:center}
   .say::after{content:none}
   .slot{flex:none}
-  .pitch{max-width:none;font-size:var(--t4)}
+  .pitch{font-size:var(--t4)}
   .acts{margin-top:1.375rem}
-  .btn{padding:.625rem 1.625rem;font-size:var(--t3)}
   .strip{padding:2.5rem 0 1.75rem}
 }
 /* The carousel's cards widen when the window is both wide and tall. */
@@ -229,29 +228,52 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
 @media (min-width:48em) and (min-height:52em){
   :root{--card:34rem}
 }
-/* 64rem wide, a MacBook or a tablet on its side: the band turns pale and the footer
-   becomes one row. The band reaches 0.42 of the way down the pages, whatever their
-   size, and the pages start at least 2rem below the bar. Any spare height is shared
+/* 64rem wide, a MacBook or a tablet on its side: the band turns pale and reaches
+   --reach of the way down the pages, whatever their size. Any spare height is shared
    equally by three spaces: above the pages, between the pages and the sentence, and
-   between the buttons and the carousel. The carousel's padding is smaller than on a
-   tablet, because these windows are short. */
+   between the buttons and the carousel. The carousel's padding is the phone's again,
+   because these windows are short. */
 @media (min-width:64em){
-  .stage{flex-grow:1;height:calc(2rem + var(--fh) * .42);background:var(--tint)}
-  .fan{top:auto;bottom:calc(var(--fh) * -.58)}
-  .say{flex-grow:2;padding-top:calc(var(--fh) * .72 + .75rem)}
+  :root{--fan-top:2rem;--reach:.42;--band:calc(var(--fan-top) + var(--fh) * var(--reach))}
+  .stage{flex-grow:1;background:var(--tint)}
+  .fan{top:auto;bottom:calc(var(--fh) * (var(--reach) - 1))}
+  .say{flex-grow:2}
   .strip{padding:2rem 0 1.25rem}
-  .foot-in{display:flex;align-items:center;padding-top:1.125rem;padding-bottom:1.125rem}
-  .foot ul{flex-wrap:nowrap;margin-left:auto}
-  .foot li:last-child{flex-basis:auto}
-  .region{position:static;margin-left:.5rem}
+}
+/* Where the browser can do the sum, the pages shrink on a short screen and on a narrow
+   one. The page's height is --drop times --fh plus the rem figure, which is the room
+   kept for everything else that is stacked with the pages. The three sums are for a
+   phone, an upright tablet and a wide window. */
+@supports (height:min(1svh,1px)){
+  :root{--fh:clamp(4.5rem,min(calc((100svh - 29rem) / var(--drop)),42vw),9.5rem)}
+  @media (min-width:40em) and (min-height:44em),(min-width:64em){
+    :root{--fh:clamp(9.5rem,min(calc((100svh - 32.5rem) / var(--drop)),38vw),22rem)}
+  }
+  @media (min-width:64em){
+    :root{--fh:clamp(6.5rem,min(calc((100svh - 29.25rem) / var(--drop)),22vw),13.5rem)}
+  }
 }
 </style>
+</head>
+<body>
+
+<a class="vh skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a href="#" aria-label="Menu">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </a>
+  <a class="brand" href="#"><img src="provident-logo-white.png" alt="Provident" width="600" height="170"></a>
+  <a href="#" aria-label="Sign in">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+  </a>
+</header>
+
 <main id="main">
   <div class="stage">
     <div class="fan" aria-hidden="true">
-      <div class="page c1"><svg viewBox="0 0 100 141"><rect x="9" y="8" width="30" height="2.4" fill="#CFCFD6"/><path d="M9 14h82" stroke="#DADAE0" stroke-width=".8"/><g font-family="Georgia,serif" font-weight="700" font-size="10" fill="#2B2B33"><text x="9" y="29">1</text><text x="9" y="86">2</text></g><g fill="#CFCFD6"><rect x="21" y="22" width="70" height="3"/><rect x="21" y="28.5" width="56" height="3"/><rect x="21" y="79" width="70" height="3"/><rect x="21" y="85.5" width="44" height="3"/></g><g fill="#CFCFD6"><rect x="30" y="38.300000000000004" width="34" height="2.6"/><rect x="30" y="45.800000000000004" width="44" height="2.6"/><rect x="30" y="53.300000000000004" width="28" height="2.6"/><rect x="30" y="60.800000000000004" width="38" height="2.6"/></g><g fill="none" stroke="#5E5E66" stroke-width=".9"><circle cx="24.5" cy="39.6" r="2.3"/><circle cx="24.5" cy="54.6" r="2.3"/><circle cx="24.5" cy="62.1" r="2.3"/></g><circle cx="24.5" cy="47.1" r="2.75" fill="#53225C"/><g fill="#CFCFD6"><rect x="30" y="95.3" width="40" height="2.6"/><rect x="30" y="102.8" width="30" height="2.6"/><rect x="30" y="110.3" width="46" height="2.6"/><rect x="30" y="117.8" width="34" height="2.6"/></g><g fill="none" stroke="#5E5E66" stroke-width=".9"><circle cx="24.5" cy="96.6" r="2.3"/><circle cx="24.5" cy="104.1" r="2.3"/><circle cx="24.5" cy="111.6" r="2.3"/><circle cx="24.5" cy="119.1" r="2.3"/></g></svg></div>
-      <div class="page c2"><svg viewBox="0 0 100 141"><rect x="9" y="8" width="30" height="2.4" fill="#CFCFD6"/><path d="M9 14h82" stroke="#DADAE0" stroke-width=".8"/><g font-family="Georgia,serif" font-weight="700" font-size="10" fill="#2B2B33"><text x="9" y="29">3</text><text x="9" y="107">4</text></g><g fill="#CFCFD6"><rect x="21" y="22" width="70" height="3"/><rect x="21" y="28.5" width="48" height="3"/><rect x="21" y="100" width="70" height="3"/><rect x="21" y="106.5" width="52" height="3"/></g><path fill="none" stroke="#5E5E66" stroke-width=".9" d="M30 40v46M22 76h62"/><path fill="none" stroke="#53225C" stroke-width="1.8" stroke-linecap="round" d="M24 82C36 40 46 44 54 62s18 22 28-14"/><path stroke="#C9D6E8" stroke-width=".9" d="M21 117h70M21 125h70"/></svg></div>
-      <div class="page c3"><svg viewBox="0 0 100 141"><rect x="9" y="8" width="30" height="2.4" fill="#CFCFD6"/><path d="M9 14h82" stroke="#DADAE0" stroke-width=".8"/><g font-family="Georgia,serif" font-weight="700" font-size="10" fill="#2B2B33"><text x="9" y="29">5</text><text x="9" y="107">6</text></g><g fill="#CFCFD6"><rect x="21" y="22" width="70" height="3"/><rect x="21" y="28.5" width="62" height="3"/><rect x="21" y="35" width="36" height="3"/><rect x="21" y="100" width="70" height="3"/><rect x="21" y="106.5" width="40" height="3"/></g><path stroke="#C9D6E8" stroke-width=".9" d="M21 47h70M21 55h70M21 63h70M21 71h70M21 79h70M21 117h70M21 125h70"/><rect x="78" y="84" width="13" height="8" fill="none" stroke="#5E5E66" stroke-width=".9"/></svg></div>
+      <div class="page"><svg viewBox="0 0 100 141"><rect x="9" y="8" width="30" height="2.4" fill="#CFCFD6"/><path d="M9 14h82" stroke="#DADAE0" stroke-width=".8"/><g font-family="Georgia,serif" font-weight="700" font-size="10" fill="#2B2B33"><text x="9" y="29">1</text><text x="9" y="86">2</text></g><g fill="#CFCFD6"><rect x="21" y="22" width="70" height="3"/><rect x="21" y="28.5" width="56" height="3"/><rect x="21" y="79" width="70" height="3"/><rect x="21" y="85.5" width="44" height="3"/></g><g fill="#CFCFD6"><rect x="30" y="38.3" width="34" height="2.6"/><rect x="30" y="45.8" width="44" height="2.6"/><rect x="30" y="53.3" width="28" height="2.6"/><rect x="30" y="60.8" width="38" height="2.6"/></g><g fill="none" stroke="#5E5E66" stroke-width=".9"><circle cx="24.5" cy="39.6" r="2.3"/><circle cx="24.5" cy="54.6" r="2.3"/><circle cx="24.5" cy="62.1" r="2.3"/></g><circle cx="24.5" cy="47.1" r="2.75" fill="currentColor"/><g fill="#CFCFD6"><rect x="30" y="95.3" width="40" height="2.6"/><rect x="30" y="102.8" width="30" height="2.6"/><rect x="30" y="110.3" width="46" height="2.6"/><rect x="30" y="117.8" width="34" height="2.6"/></g><g fill="none" stroke="#5E5E66" stroke-width=".9"><circle cx="24.5" cy="96.6" r="2.3"/><circle cx="24.5" cy="104.1" r="2.3"/><circle cx="24.5" cy="111.6" r="2.3"/><circle cx="24.5" cy="119.1" r="2.3"/></g></svg></div>
+      <div class="page"><svg viewBox="0 0 100 141"><rect x="9" y="8" width="30" height="2.4" fill="#CFCFD6"/><path d="M9 14h82" stroke="#DADAE0" stroke-width=".8"/><g font-family="Georgia,serif" font-weight="700" font-size="10" fill="#2B2B33"><text x="9" y="29">3</text><text x="9" y="107">4</text></g><g fill="#CFCFD6"><rect x="21" y="22" width="70" height="3"/><rect x="21" y="28.5" width="48" height="3"/><rect x="21" y="100" width="70" height="3"/><rect x="21" y="106.5" width="52" height="3"/></g><path fill="none" stroke="#5E5E66" stroke-width=".9" d="M30 40v46M22 76h62"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M24 82C36 40 46 44 54 62s18 22 28-14"/><path stroke="#C9D6E8" stroke-width=".9" d="M21 117h70M21 125h70"/></svg></div>
+      <div class="page"><svg viewBox="0 0 100 141"><rect x="9" y="8" width="30" height="2.4" fill="#CFCFD6"/><path d="M9 14h82" stroke="#DADAE0" stroke-width=".8"/><g font-family="Georgia,serif" font-weight="700" font-size="10" fill="#2B2B33"><text x="9" y="29">5</text><text x="9" y="107">6</text></g><g fill="#CFCFD6"><rect x="21" y="22" width="70" height="3"/><rect x="21" y="28.5" width="62" height="3"/><rect x="21" y="35" width="36" height="3"/><rect x="21" y="100" width="70" height="3"/><rect x="21" y="106.5" width="40" height="3"/></g><path stroke="#C9D6E8" stroke-width=".9" d="M21 47h70M21 55h70M21 63h70M21 71h70M21 79h70M21 117h70M21 125h70"/><rect x="78" y="84" width="13" height="8" fill="none" stroke="#5E5E66" stroke-width=".9"/></svg></div>
     </div>
   </div>
   <div class="say">
@@ -260,49 +282,49 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
   </div>
   <div class="strip">
     <div class="strip-track">
-      <ul aria-hidden="true">
-        <li><b class="nm">VCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>600</b> Questions</span><span><b>26</b> Exams</span></span></li>
-        <li><b class="nm">HSC</b><span class="st"><span><b>12</b> Subjects</span><span><b>580</b> Questions</span><span><b>24</b> Exams</span></span></li>
-        <li><b class="nm">QCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>540</b> Questions</span><span><b>22</b> Exams</span></span></li>
-        <li><b class="nm">WACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>500</b> Questions</span><span><b>20</b> Exams</span></span></li>
-        <li><b class="nm">SACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
-        <li><b class="nm">TCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>420</b> Questions</span><span><b>16</b> Exams</span></span></li>
-        <li><b class="nm">NTCET</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
-        <li><b class="nm">ACT</b><span class="st"><span><b>12</b> Subjects</span><span><b>380</b> Questions</span><span><b>14</b> Exams</span></span></li>
+      <ul class="prev" aria-hidden="true">
+        <li><b class="name">VCE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>600</b> Questions</span><span><b>26</b> Exams</span></span></li>
+        <li><b class="name">HSC</b><span class="stats"><span><b>12</b> Subjects</span><span><b>580</b> Questions</span><span><b>24</b> Exams</span></span></li>
+        <li><b class="name">QCE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>540</b> Questions</span><span><b>22</b> Exams</span></span></li>
+        <li><b class="name">WACE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>500</b> Questions</span><span><b>20</b> Exams</span></span></li>
+        <li><b class="name">SACE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="name">TCE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>420</b> Questions</span><span><b>16</b> Exams</span></span></li>
+        <li><b class="name">NTCET</b><span class="stats"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="name">ACT</b><span class="stats"><span><b>12</b> Subjects</span><span><b>380</b> Questions</span><span><b>14</b> Exams</span></span></li>
       </ul>
       <ul class="live">
-        <li><b class="nm">VCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>600</b> Questions</span><span><b>26</b> Exams</span></span></li>
-        <li><b class="nm">HSC</b><span class="st"><span><b>12</b> Subjects</span><span><b>580</b> Questions</span><span><b>24</b> Exams</span></span></li>
-        <li><b class="nm">QCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>540</b> Questions</span><span><b>22</b> Exams</span></span></li>
-        <li><b class="nm">WACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>500</b> Questions</span><span><b>20</b> Exams</span></span></li>
-        <li><b class="nm">SACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
-        <li><b class="nm">TCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>420</b> Questions</span><span><b>16</b> Exams</span></span></li>
-        <li><b class="nm">NTCET</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
-        <li><b class="nm">ACT</b><span class="st"><span><b>12</b> Subjects</span><span><b>380</b> Questions</span><span><b>14</b> Exams</span></span></li>
+        <li><b class="name">VCE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>600</b> Questions</span><span><b>26</b> Exams</span></span></li>
+        <li><b class="name">HSC</b><span class="stats"><span><b>12</b> Subjects</span><span><b>580</b> Questions</span><span><b>24</b> Exams</span></span></li>
+        <li><b class="name">QCE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>540</b> Questions</span><span><b>22</b> Exams</span></span></li>
+        <li><b class="name">WACE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>500</b> Questions</span><span><b>20</b> Exams</span></span></li>
+        <li><b class="name">SACE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="name">TCE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>420</b> Questions</span><span><b>16</b> Exams</span></span></li>
+        <li><b class="name">NTCET</b><span class="stats"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="name">ACT</b><span class="stats"><span><b>12</b> Subjects</span><span><b>380</b> Questions</span><span><b>14</b> Exams</span></span></li>
       </ul>
       <ul class="next" aria-hidden="true">
-        <li><b class="nm">VCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>600</b> Questions</span><span><b>26</b> Exams</span></span></li>
-        <li><b class="nm">HSC</b><span class="st"><span><b>12</b> Subjects</span><span><b>580</b> Questions</span><span><b>24</b> Exams</span></span></li>
-        <li><b class="nm">QCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>540</b> Questions</span><span><b>22</b> Exams</span></span></li>
-        <li><b class="nm">WACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>500</b> Questions</span><span><b>20</b> Exams</span></span></li>
-        <li><b class="nm">SACE</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
-        <li><b class="nm">TCE</b><span class="st"><span><b>12</b> Subjects</span><span><b>420</b> Questions</span><span><b>16</b> Exams</span></span></li>
-        <li><b class="nm">NTCET</b><span class="st"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
-        <li><b class="nm">ACT</b><span class="st"><span><b>12</b> Subjects</span><span><b>380</b> Questions</span><span><b>14</b> Exams</span></span></li>
+        <li><b class="name">VCE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>600</b> Questions</span><span><b>26</b> Exams</span></span></li>
+        <li><b class="name">HSC</b><span class="stats"><span><b>12</b> Subjects</span><span><b>580</b> Questions</span><span><b>24</b> Exams</span></span></li>
+        <li><b class="name">QCE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>540</b> Questions</span><span><b>22</b> Exams</span></span></li>
+        <li><b class="name">WACE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>500</b> Questions</span><span><b>20</b> Exams</span></span></li>
+        <li><b class="name">SACE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="name">TCE</b><span class="stats"><span><b>12</b> Subjects</span><span><b>420</b> Questions</span><span><b>16</b> Exams</span></span></li>
+        <li><b class="name">NTCET</b><span class="stats"><span><b>12</b> Subjects</span><span><b>460</b> Questions</span><span><b>18</b> Exams</span></span></li>
+        <li><b class="name">ACT</b><span class="stats"><span><b>12</b> Subjects</span><span><b>380</b> Questions</span><span><b>14</b> Exams</span></span></li>
       </ul>
     </div>
   </div>
 </main>
 <footer class="foot">
   <div class="foot-in">
-    <p class="co">PROVIDENT MARKING PROPRIETARY LIMITED<br>ABN 26 701 441 625</p>
+    <p class="company">PROVIDENT MARKING PROPRIETARY LIMITED<br>ABN 26 701 441 625</p>
     <ul>
       <li><a href="#">Terms of Use</a></li>
       <li><a href="#">Privacy Policy</a></li>
       <li>Contact: <a href="mailto:enquiries@providentmarking.com.au">enquiries@providentmarking.com.au</a></li>
     </ul>
     <a class="region" href="#" aria-label="Change region">
-      <svg viewBox="2.25 2.25 19.5 19.5" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.600-3.8-9S9.500 5.600 12 3z"/></svg>
+      <svg viewBox="2.25 2.25 19.5 19.5" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
     </a>
   </div>
 </footer>
