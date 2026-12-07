@@ -12,7 +12,8 @@
 /* Plan: one short page. A purple bar and band, with three fanned pages of questions
    hanging over the band's lower edge. One sentence and two buttons. The carousel of
    curriculums. Then the footer, on the pale ground of the page. No JavaScript.
-   Georgia throughout, in the four sizes --t1 to --t4.
+   Georgia throughout, in the four sizes --t1 to --t4. The sentence on a phone has a
+   size of its own, --lead, which grows with the screen's width.
    The page is a column that fills the screen: up to 42rem tall on a phone, the whole
    window on a tablet or computer. Whatever height the other parts leave goes to the
    block with the sentence and buttons. On a window as wide as a MacBook's the band
@@ -65,8 +66,14 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
    --fh is the height of one fanned page. Where the browser can do the sum, the pages
    shrink on a short screen and on a narrow one. The page's height is 1.14 times --fh
    plus the rem figure, which is the room kept for everything that is stacked with
-   the pages. The three sums are for a phone, an upright tablet, and a wide window. */
-:root{--w:85vw;--g:.75rem;--fh:6rem}
+   the pages. The three sums are for a phone, an upright tablet, and a wide window.
+   --lead is the size of the sentence on a phone: 4.5 hundredths of the screen's width,
+   so that each half stays on one line in Georgia and in Android's wider Noto Serif,
+   and no more than 1.25rem. */
+:root{--w:85vw;--g:.75rem;--fh:6rem;--lead:4.5vw}
+@media (min-width:27.8em){
+  :root{--lead:1.25rem}
+}
 @media (min-width:40em) and (min-height:44em),(min-width:64em){
   :root{--fh:13rem}
 }
@@ -95,19 +102,21 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
 @media (prefers-reduced-motion:no-preference){
   .c1,.c3{animation:fan .8s .3s ease-out backwards}
 }
-/* The sentence and buttons, in the middle of the height this block is given. The top
-   padding clears the pages that hang below the band: the outer two dip about 0.14 of
-   --fh lower than the middle one. */
-.say{display:flex;flex:1 0 auto;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--fh) * 1.14 - 2.125rem) 5vw 0;text-align:center}
-/* The sentence is a size smaller on a phone under 22.5rem wide, so that each half
-   still fits on one line of a screen 20rem wide. */
-.pitch{max-width:22em;font-size:var(--t2);font-weight:400;line-height:1.3}
+/* The sentence and buttons. The top padding ends at the lowest corner of the pages
+   that hang below the band: the outer two dip about 0.14 of --fh lower than the
+   middle one. .slot is the space from there down to the buttons, with the sentence
+   in its middle. It is at least 3.75rem tall, or 4rem on a screen 22.5rem wide,
+   and shares any spare height equally with the space under the buttons. */
+.say{display:flex;flex:1 0 auto;flex-direction:column;align-items:center;padding:calc(var(--fh) * 1.14 - 2.875rem) 5vw 0;text-align:center}
+.say::after{content:"";flex:1 0 0px}
+.slot{display:flex;flex:1 0 3.75rem;align-items:center}
 @media (min-width:22.5em){
-  .pitch{font-size:var(--t3)}
+  .slot{flex-basis:4rem}
 }
+.pitch{max-width:22em;font-size:var(--lead);font-weight:400;line-height:1.3}
 /* Each half of the sentence is its own line, at every size. */
 .half{display:block}
-.acts{display:flex;justify-content:center;margin-top:.75rem}
+.acts{display:flex;justify-content:center}
 .btn{display:block;padding:.5rem 1.125rem;background:var(--brand);color:#fff;border-radius:62.5rem;font-size:var(--t2);line-height:1.4;text-align:center;text-decoration:none}
 .btn:hover{background:#6A2E75}
 .btn + .btn{margin-left:.75rem}
@@ -196,13 +205,17 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
 .region{position:absolute;right:calc(var(--side) + .875rem);bottom:.25rem;display:flex;align-items:center;justify-content:flex-end;width:2.75rem;height:2.75rem;border-radius:50%}
 .region svg{display:block}
 /* A window at least 40rem wide and 44rem tall, such as an upright tablet, or any
-   window 64rem wide: the page fills the window and its parts are scaled up. A wide
-   but short window, such as a phone on its side, keeps the phone layout. */
+   window 64rem wide: the page fills the window and its parts are scaled up. The
+   sentence sits 1.375rem above the buttons, and the two together sit in the middle
+   of the height they are given. A wide but short window, such as a phone on its
+   side, keeps the phone layout. */
 @media (min-width:40em) and (min-height:44em),(min-width:64em){
   body{min-height:100svh}
   .stage{height:6.5rem}
   .fan{top:2.5rem}
-  .say{padding-top:calc(var(--fh) * 1.14 - 3.25rem)}
+  .say{justify-content:center;padding-top:calc(var(--fh) * 1.14 - 3.25rem)}
+  .say::after{content:none}
+  .slot{flex:none}
   .pitch{max-width:none;font-size:var(--t4)}
   .acts{margin-top:1.375rem}
   .btn{padding:.625rem 1.625rem;font-size:var(--t3)}
@@ -239,7 +252,7 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
     </div>
   </div>
   <div class="say">
-    <h1 class="pitch"><span class="half"><span class="nw">Now with original</span> <span class="nw">and official</span></span> <span class="half"><span class="nw">past exam questions</span> <span class="nw">for Aussie students.</span></span></h1>
+    <div class="slot"><h1 class="pitch"><span class="half"><span class="nw">Now with original</span> <span class="nw">and official</span></span> <span class="half"><span class="nw">past exam questions</span> <span class="nw">for Aussie students.</span></span></h1></div>
     <p class="acts"><a class="btn" href="#">Sign up</a><a class="btn ghost" href="#">Learn more</a></p>
   </div>
   <div class="strip">
