@@ -26,7 +26,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{display:flex;flex-direction:column;min-height:min(100svh,42rem);margin:0;background:var(--tint);color:var(--ink);font:var(--t3)/1.5 var(--serif)}
 h1,p,ul{margin:0}
 a{color:inherit;text-underline-offset:.18em}
-a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip:focus{position:static;width:auto;height:auto;clip:auto}
 
@@ -34,8 +34,8 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
    line up. On a window wider than 72rem the padding grows, to keep the icons within
    the middle 72rem. A wide window that is short keeps the phone's bar. */
 .bar{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:var(--tap) 1fr var(--tap);align-items:center;height:var(--bar);padding:0 var(--side);background:var(--brand);color:var(--paper)}
-.bar a:not(.brand){display:flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);border-radius:50%}
-.bar a:focus-visible{outline-color:var(--paper);outline-offset:-3px}
+.bar > a:not(.brand),.menu summary{display:flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);border-radius:50%}
+.bar a:focus-visible,.menu summary:focus-visible{outline-color:var(--paper);outline-offset:-3px}
 .bar svg{display:block}
 .brand{justify-self:center}
 .brand img{display:block;width:8.5rem;height:auto}
@@ -47,7 +47,45 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   :root{--bar:3.5rem}
 }
 
-/* The buttons, larger on a tablet or computer. */
+/* The menu. Its icon is the summary of a details element, so it opens and closes
+   without JavaScript. Open, the outer two bars of the icon close onto the middle one,
+   which is 5 away in the drawing, and a sheet of links comes down from the bar: over
+   the whole screen on a phone, where the logo and the sign-in icon fade away too, and
+   as deep as its links on a tablet or computer. The links appear from the top one
+   down: a soft edge half the list deep sweeps down a mask over them, whatever their
+   number. Where the browser can hold the sheet on screen while it closes, it goes
+   back up. Under a mouse's pointer a link keeps its white and the others fade a
+   little. */
+.menu summary{cursor:pointer;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu[open] path:first-child{transform:translateY(5px)}
+.menu[open] path:last-child{transform:translateY(-5px)}
+.menu[open] ~ a{opacity:0;visibility:hidden}
+.sheet{position:fixed;top:var(--bar);right:0;bottom:0;left:0;overflow-y:auto;padding:.75rem calc(var(--side) + var(--inset)) 2rem;background:var(--brand)}
+.sheet ul{list-style:none;padding:0}
+.sheet a{display:block;padding:.5rem 0;font-size:var(--t4);line-height:1.3;text-decoration:none}
+@media (hover:hover){
+  .sheet ul:hover a:not(:hover){opacity:.6}
+}
+@keyframes drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes rise{from{transform:translateY(-.5rem);-webkit-mask-position:0 100%;mask-position:0 100%}}
+@media (prefers-reduced-motion:no-preference){
+  .menu path{transition:transform .25s}
+  .sheet a{transition:opacity .2s}
+  .bar > a{transition:opacity .25s}
+  .menu[open] ~ a{transition:opacity .25s,visibility 0s .25s}
+  .sheet ul{-webkit-mask:linear-gradient(#000 40%,transparent 60%) 0 0 / 100% 250% no-repeat;mask:linear-gradient(#000 40%,transparent 60%) 0 0 / 100% 250% no-repeat}
+  .menu[open] .sheet{animation:drop .35s ease-out}
+  .menu[open] .sheet ul{animation:rise .6s .1s ease-out backwards}
+  @supports selector(::details-content){
+    .menu::details-content{transition:content-visibility .3s allow-discrete}
+    .menu:not([open]) .sheet{animation:lift .3s ease-in forwards}
+  }
+}
+
+/* The buttons, larger on a tablet or computer. There the menu's sheet is no deeper than
+   its links, and the logo and sign-in icon stay. */
 .btn{display:block;padding:.5rem 1.125rem;background:var(--brand);color:var(--paper);border-radius:62.5rem;font-size:var(--t2);line-height:1.4;text-align:center;text-decoration:none}
 .btn:hover{background:var(--brand-hover)}
 .btn + .btn{margin-left:.75rem}
@@ -55,6 +93,8 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .ghost:hover{background:var(--brand-wash)}
 @media (min-width:40em) and (min-height:44em),(min-width:64em){
   .btn{padding:.625rem 1.625rem;font-size:var(--t3)}
+  .sheet{bottom:auto}
+  .menu[open] ~ a{opacity:1;visibility:visible}
 }
 
 /* The footer. Its text starts level with the menu icon's bars and its globe ends level
@@ -259,9 +299,19 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
 
 <a class="vh skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a href="#" aria-label="Menu">
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </a>
+  <details class="menu">
+    <summary aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </summary>
+    <nav class="sheet" aria-label="Site">
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">ATAR Calculator</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </nav>
+  </details>
   <a class="brand" href="#"><img src="provident-logo-white.png" alt="Provident" width="600" height="170"></a>
   <a href="#" aria-label="Sign in">
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
