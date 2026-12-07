@@ -17,7 +17,8 @@
    The page is a column that fills the screen: up to 42rem tall on a phone, the whole
    window on a tablet or computer. Whatever height the other parts leave goes to the
    block with the sentence and buttons. On a window as wide as a MacBook's the band
-   under the bar is pale and the footer is one row. */
+   under the bar is pale, the footer is one row, and a third of that height goes to
+   the band instead. */
 :root{color-scheme:light;--paper:#FFFFFF;--tint:#F3F0F5;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--brand:#53225C;--focus:#202D85;--card:26rem;--bar:3.5rem;--side:.5rem;--serif:Georgia,"Noto Serif",serif;--t1:.75rem;--t2:.875rem;--t3:1rem;--t4:1.5rem}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -230,12 +231,14 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
 }
 /* 64rem wide, a MacBook or a tablet on its side: the band turns pale and the footer
    becomes one row. The band reaches 0.42 of the way down the pages, whatever their
-   size. The carousel's padding is smaller than on a tablet, because these windows
-   are short. */
+   size, and the pages start at least 2rem below the bar. Any spare height is shared
+   equally by three spaces: above the pages, between the pages and the sentence, and
+   between the buttons and the carousel. The carousel's padding is smaller than on a
+   tablet, because these windows are short. */
 @media (min-width:64em){
-  .stage{height:calc(2rem + var(--fh) * .42);background:var(--tint)}
-  .fan{top:2rem}
-  .say{padding-top:calc(var(--fh) * .72 + .75rem)}
+  .stage{flex-grow:1;height:calc(2rem + var(--fh) * .42);background:var(--tint)}
+  .fan{top:auto;bottom:calc(var(--fh) * -.58)}
+  .say{flex-grow:2;padding-top:calc(var(--fh) * .72 + .75rem)}
   .strip{padding:2rem 0 1.25rem}
   .foot-in{display:flex;align-items:center;padding-top:1.125rem;padding-bottom:1.125rem}
   .foot ul{flex-wrap:nowrap;margin-left:auto}
