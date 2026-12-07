@@ -16,7 +16,7 @@
    The page is a column that fills the screen: up to 42rem tall on a phone, the whole
    window on a tablet or computer. Whatever height the other parts leave goes to the
    block with the sentence and buttons. On a window as wide as a MacBook's the band
-   under the bar is pale, the sentence is on one line and the footer is one row. */
+   under the bar is pale and the footer is one row. */
 :root{color-scheme:light;--paper:#FFFFFF;--tint:#F3F0F5;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--brand:#53225C;--focus:#202D85;--card:26rem;--bar:3.5rem;--side:.5rem;--serif:Georgia,"Noto Serif",serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -76,7 +76,7 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
     :root{--fh:clamp(9.5rem,min(calc((100svh - 32.5rem) / 1.14),38vw),22rem)}
   }
   @media (min-width:64em){
-    :root{--fh:clamp(6.5rem,min(calc((100svh - 28rem) / 1.14),22vw),17rem)}
+    :root{--fh:clamp(6.5rem,min(calc((100svh - 30.25rem) / 1.14),22vw),17rem)}
   }
 }
 main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
@@ -100,7 +100,8 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
    --fh lower than the middle one. */
 .say{display:flex;flex:1 0 auto;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--fh) * 1.14 - 2.125rem) 5vw 0;text-align:center}
 .pitch{max-width:22em;font-size:1rem;font-size:clamp(1rem,4.6vw,1.125rem);font-weight:400;line-height:1.4}
-.half{display:inline-block}
+/* Each half of the sentence is its own line, at every size. */
+.half{display:block}
 .acts{display:flex;justify-content:center;margin-top:1rem}
 .btn{display:block;padding:.625rem 1.625rem;background:var(--brand);color:#fff;border-radius:62.5rem;font-size:.9375rem;font-size:clamp(.9375rem,4.3vw,1.0625rem);line-height:1.4;text-align:center;text-decoration:none}
 .btn:hover{background:#6A2E75}
@@ -207,14 +208,14 @@ main{display:flex;flex:1 0 auto;flex-direction:column;background:var(--paper)}
 @media (min-width:48em) and (min-height:52em){
   :root{--card:34rem}
 }
-/* 64rem wide, a MacBook or a tablet on its side: the band turns pale, the sentence
-   goes on one line and the footer becomes one row. The band and the carousel's
-   padding are a little tighter than on a tablet, because these windows are short. */
+/* 64rem wide, a MacBook or a tablet on its side: the band turns pale and the footer
+   becomes one row. The band and the carousel's padding are a little tighter than on
+   a tablet, because these windows are short. */
 @media (min-width:64em){
   .stage{height:5.5rem;background:var(--tint)}
   .fan{top:2rem}
   .say{padding-top:calc(var(--fh) * 1.14 - 2.75rem)}
-  .pitch{font-size:clamp(1.5rem,2.5vw,1.75rem)}
+  .pitch{font-size:1.75rem}
   .strip{padding:2rem 0 1.25rem}
   .foot-in{display:flex;align-items:center;padding-top:1.125rem;padding-bottom:1.125rem;font-size:.75rem}
   .foot ul{flex-wrap:nowrap;margin-left:auto}
