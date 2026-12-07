@@ -10,7 +10,7 @@
 <meta name="description" content="Sit a practice exam by hand, photograph your pages, and get them marked.">
 <style>
 /* THE FRAME: colours, type, the bar, the buttons and the footer.
-   Georgia throughout, in four sizes. The page is a column that fills the screen, with
+   Georgia throughout, in five sizes. The page is a column that fills the screen, with
    the footer on the pale ground at its foot. No JavaScript.
    --brand is repeated in the theme-color line above. --tap is the box of each icon in
    the bar, and --inset is how far inside that box its drawing starts. */
@@ -18,7 +18,7 @@
   color-scheme:light;
   --paper:#FFFFFF;--tint:#F3F0F5;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--focus:#202D85;
   --brand:#53225C;--brand-hover:#6A2E75;--brand-wash:#F4EEF5;
-  --serif:Georgia,"Noto Serif",serif;--t1:.75rem;--t2:.875rem;--t3:1rem;--t4:1.5rem;
+  --serif:Georgia,"Noto Serif",serif;--t1:.75rem;--t2:.875rem;--t3:1rem;--t4:1.5rem;--t5:2rem;
   --bar:3.5rem;--side:.5rem;--tap:3rem;--inset:.875rem;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -63,7 +63,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-off
 .menu[open] ~ a{opacity:0;visibility:hidden}
 .sheet{position:fixed;top:var(--bar);right:0;bottom:0;left:0;overflow-y:auto;padding:.75rem calc(var(--side) + var(--inset)) 2rem;background:var(--brand)}
 .sheet ul{list-style:none;padding:0}
-.sheet a{display:block;padding:.5rem 0;font-size:var(--t4);line-height:1.3;text-decoration:none}
+.sheet a{display:block;padding:.5rem 0;font-size:var(--t5);font-weight:700;line-height:1.2;text-decoration:none}
 @media (hover:hover){
   .sheet ul:hover a:not(:hover){opacity:.6}
 }
