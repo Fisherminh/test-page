@@ -18,7 +18,7 @@
   color-scheme:light;
   --paper:#FFFFFF;--tint:#F3F0F5;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--focus:#202D85;
   --brand:#53225C;--brand-hover:#6A2E75;--brand-wash:#F4EEF5;
-  --serif:Georgia,"Noto Serif",serif;--t1:.75rem;--t2:.875rem;--t3:1rem;--t4:1.5rem;--t5:2rem;
+  --serif:Georgia,"Noto Serif",serif;--t1:.75rem;--t2:.875rem;--t3:1rem;--t4:1.5rem;--t5:1.75rem;
   --bar:3.5rem;--side:.5rem;--tap:3rem;--inset:.875rem;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -63,7 +63,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-off
 .menu[open] ~ a{opacity:0;visibility:hidden}
 .sheet{position:fixed;top:var(--bar);right:0;bottom:0;left:0;overflow-y:auto;padding:.75rem calc(var(--side) + var(--inset)) 2rem;background:var(--brand)}
 .sheet ul{list-style:none;padding:0}
-.sheet a{display:block;padding:.5rem 0;font-size:var(--t5);font-weight:700;line-height:1.2;text-decoration:none}
+.sheet a{display:block;padding:.625rem 0;font-size:var(--t5);font-weight:700;line-height:1.2;text-decoration:none}
 @media (hover:hover){
   .sheet ul:hover a:not(:hover){opacity:.6}
 }
