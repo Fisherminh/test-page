@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#53225C">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>Provident sign-up, student, parent's email</title>
+<meta name="description" content="Sign up to Provident.">
+<style>
+/* THE FRAME: colours, type, the bar, the buttons and the footer.
+   Georgia throughout, in five sizes. The page is a column that fills the screen, with
+   the footer on the pale ground at its foot. No JavaScript.
+   --brand is repeated in the theme-color line above. --tap is the box of each icon in
+   the bar, and --inset is how far inside that box its drawing starts. */
+:root{
+  color-scheme:light;
+  --paper:#FFFFFF;--tint:#F3F0F5;--ink:#17171A;--soft:#5E5E66;--line:#E3E3E8;--focus:#202D85;
+  --brand:#53225C;--brand-hover:#6A2E75;--brand-wash:#F4EEF5;
+  --serif:Georgia,"Noto Serif",serif;--t1:.75rem;--t2:.875rem;--t3:1rem;--t4:1.5rem;--t5:1.75rem;
+  --bar:3.5rem;--side:.5rem;--tap:3rem;--inset:.875rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{display:flex;flex-direction:column;min-height:min(100svh,42rem);margin:0;background:var(--tint);color:var(--ink);font:var(--t3)/1.5 var(--serif)}
+h1,p,ul{margin:0}
+a{color:inherit;text-underline-offset:.18em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:static;width:auto;height:auto;clip:auto}
+
+/* The bar. --side is its padding at each end, which the footer shares so that the two
+   line up. On a window wider than 72rem the padding grows, to keep the icons within
+   the middle 72rem. A wide window that is short keeps the phone's bar. */
+.bar{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:var(--tap) 1fr var(--tap);align-items:center;height:var(--bar);padding:0 var(--side);background:var(--brand);color:var(--paper)}
+.bar > a:not(.brand),.menu summary{display:flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);border-radius:50%}
+.bar a:focus-visible,.menu summary:focus-visible{outline-color:var(--paper);outline-offset:-3px}
+.bar svg{display:block}
+.brand{justify-self:center}
+.brand img{display:block;width:8.5rem;height:auto}
+@media (min-width:48em){
+  :root{--bar:4rem;--side:max(1.5rem,calc((100% - 72rem) / 2 + 1.5rem))}
+  .brand img{width:10rem}
+}
+@media (min-width:48em) and (max-height:39.99em){
+  :root{--bar:3.5rem}
+}
+
+/* The menu. Its icon is the summary of a details element, so it opens and closes
+   without JavaScript. Open, the outer two bars of the icon close onto the middle one,
+   which is 5 away in the drawing, and a sheet of links comes down from the bar: over
+   the whole screen on a phone, where the logo and the sign-in icon fade away too, and
+   as deep as its links on a tablet or computer. The links appear from the top one
+   down: a soft edge half the list deep sweeps down a mask over them, whatever their
+   number. Where the browser can hold the sheet on screen while it closes, it goes
+   back up. Under a mouse's pointer a link keeps its white and the others fade a
+   little. While the menu is open an unseen part of its icon lies over the page, under
+   the sheet and the bar's own links, so that a press anywhere else closes it. */
+.menu summary{cursor:pointer;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu[open] path:first-child{transform:translateY(5px)}
+.menu[open] path:last-child{transform:translateY(-5px)}
+.menu[open] ~ a{opacity:0;visibility:hidden}
+.menu[open] summary::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;cursor:default}
+.sheet{position:fixed;top:var(--bar);right:0;bottom:0;left:0;overflow-y:auto;padding:.75rem calc(var(--side) + var(--inset)) 2rem;background:var(--brand)}
+.sheet ul{list-style:none;padding:0}
+.sheet a{display:block;padding:.625rem 0;font-size:var(--t5);font-weight:700;line-height:1.2;text-decoration:none}
+@media (hover:hover){
+  .sheet ul:has(a:hover) a:not(:hover){opacity:.6}
+}
+@keyframes drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes rise{from{transform:translateY(-.5rem);-webkit-mask-position:0 100%;mask-position:0 100%}}
+@media (prefers-reduced-motion:no-preference){
+  .menu path{transition:transform .25s}
+  .sheet a{transition:opacity .2s}
+  .bar > a{transition:opacity .25s}
+  .menu[open] ~ a{transition:opacity .25s,visibility 0s .25s}
+  .sheet ul{-webkit-mask:linear-gradient(#000 40%,transparent 60%) 0 0 / 100% 250% no-repeat;mask:linear-gradient(#000 40%,transparent 60%) 0 0 / 100% 250% no-repeat}
+  .menu[open] .sheet{animation:drop .35s ease-out}
+  .menu[open] .sheet ul{animation:rise .6s .1s ease-out backwards}
+  @supports selector(::details-content){
+    .menu::details-content{transition:content-visibility .3s allow-discrete}
+    .menu:not([open]) .sheet{animation:lift .3s ease-in forwards}
+  }
+}
+
+/* The buttons, larger on a tablet or computer. There the menu's sheet is no deeper than
+   its links, each link is no wider than its words, and the logo and sign-in icon stay. */
+.btn{display:block;padding:.5rem 1.125rem;background:var(--brand);color:var(--paper);border-radius:62.5rem;font-size:var(--t2);line-height:1.4;text-align:center;text-decoration:none}
+.btn:hover{background:var(--brand-hover)}
+.btn + .btn{margin-left:.75rem}
+.ghost{background:none;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.ghost:hover{background:var(--brand-wash)}
+@media (min-width:40em) and (min-height:44em),(min-width:64em){
+  .btn{padding:.625rem 1.625rem;font-size:var(--t3)}
+  .sheet{bottom:auto}
+  .sheet a{width:fit-content}
+  .menu[open] ~ a{opacity:1;visibility:visible}
+}
+
+/* The footer. Its text starts level with the menu icon's bars and its globe ends level
+   with the sign-in icon. It is one row on a window as wide as a MacBook's. */
+.foot{color:var(--soft)}
+.foot-in{position:relative;padding:.875rem calc(var(--side) + var(--inset));font-size:var(--t1);line-height:1.65}
+.company{letter-spacing:.03em}
+.foot ul{display:flex;flex-wrap:wrap;list-style:none;padding:0}
+.foot li{margin-right:1.25rem}
+.foot li:last-child{flex-basis:100%;margin-right:0;overflow-wrap:anywhere}
+.region{position:absolute;right:calc(var(--side) + var(--inset));bottom:.25rem;display:flex;align-items:center;justify-content:flex-end;width:2.75rem;height:2.75rem;border-radius:50%}
+.region svg{display:block}
+@media (min-width:64em){
+  .foot-in{display:flex;align-items:center;padding-top:1.125rem;padding-bottom:1.125rem}
+  .foot ul{flex-wrap:nowrap;margin-left:auto}
+  .foot li:last-child{flex-basis:auto}
+  .region{position:static;margin-left:.5rem}
+}
+
+/* THE SIGN-UP PAGES: one question to a page. Each page is one sentence over its
+   answers, set in the middle of the space between the bar and the footer. The sentence
+   is the size of the home page's: --lead on a phone, which follows the screen's width
+   to keep it on one line, and larger on a tablet or computer. An answer is
+   an outlined button or, for the certificates, a card in its colour from the home
+   page, and each is a link to the next page. The one filled button is Sign up, on the
+   last page, under the box to tick.
+   The arrow goes back one page. It is drawn like the icons in the bar and footer, in
+   a round box as large as the globe's. It hangs to the left of the row of buttons and
+   takes no room in it, so the buttons alone are centred. Under the cards it is the
+   only thing in its row, and is centred itself. The first page has none, as there is
+   no question before it.
+   The dots at the foot show how far along the page is. --zone is the height kept for
+   them, and the same is kept at the top.
+   --col is the greatest width of the sentence and the cards, --box that of the email
+   box, and --gut half the space between two cards. */
+:root{--col:22rem;--box:22rem;--gut:.1875rem;--zone:1.5rem;--lead:clamp(var(--t2),4.5vw,1.25rem)}
+main{position:relative;display:flex;flex:1 0 auto;flex-direction:column;align-items:center;justify-content:center;padding:var(--zone) 1.25rem;background:var(--paper);text-align:center}
+.q{display:flex;flex:1 0 auto;flex-direction:column;align-items:center;justify-content:center;width:100%}
+.ask{max-width:var(--col);font-size:var(--lead);font-weight:400;line-height:1.3;text-wrap:balance}
+.acts{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:1.125rem}
+.acts .btn{margin:.25rem}
+.certs + .acts{margin-top:.25rem}
+.back{display:flex;flex:none;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:50%;color:var(--brand)}
+.back svg{display:block}
+.back:not(:only-child){position:absolute;top:50%;right:100%;margin-top:-1.375rem}
+button.btn{border:0;font-family:inherit;cursor:pointer}
+.certs{display:flex;flex-wrap:wrap;width:100%;max-width:var(--col);margin-top:.75rem;padding:0;list-style:none}
+.certs li{flex:none;width:calc(50% - 2 * var(--gut));margin:var(--gut)}
+.certs a{position:relative;display:block;overflow:hidden;padding:.5625rem 1rem .625rem;background:var(--c);border-radius:.5rem;color:var(--paper);font-size:var(--t4);line-height:1.2;text-align:left;text-decoration:none}
+.certs a::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:url(provident-logo.png) center / 112% auto no-repeat;opacity:.2;pointer-events:none}
+.certs b{position:relative;z-index:1}
+/* The colours are the home page's, in its order. The yellow card is too light for
+   white words: its words are black and the logo behind them fainter. */
+.certs li:nth-child(1){--c:#CC1A97}
+.certs li:nth-child(2){--c:#E81900}
+.certs li:nth-child(3){--c:#C74300}
+.certs li:nth-child(4){--c:#FFE600}
+.certs li:nth-child(4) a{color:#000}
+.certs li:nth-child(4) a::after{opacity:.11}
+.certs li:nth-child(5){--c:#1B8E13}
+.certs li:nth-child(6){--c:#008AA1}
+.certs li:nth-child(7){--c:#0057BA}
+.certs li:nth-child(8){--c:#0024CC}
+.send{display:flex;flex-direction:column;align-items:center;width:100%}
+.field{width:100%;max-width:var(--box);height:var(--tap);margin-top:1.5rem;padding:0 1.25rem;background:var(--paper);border:1.5px solid var(--brand);border-radius:62.5rem;color:var(--ink);font:inherit;text-align:center}
+.field:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.note{max-width:var(--box);margin-top:.75rem;color:var(--soft);font-size:var(--t2);line-height:1.4}
+.agree{display:flex;max-width:var(--box);margin-top:1rem;color:var(--soft);font-size:var(--t2);line-height:1.4;text-align:left}
+.agree input{flex:none;width:1.25rem;height:1.25rem;margin:0 .625rem 0 0;accent-color:var(--brand)}
+.dots{position:absolute;right:0;bottom:calc((var(--zone) - .375rem) / 2);left:0;display:flex;justify-content:center}
+.dots span{width:.375rem;height:.375rem;margin:0 .25rem;background:var(--line);border-radius:50%}
+.dots .on{background:var(--brand)}
+/* All but the narrowest phones: the buttons stand as far apart as on the home page. */
+@media (min-width:22.5em){
+  .acts .btn{margin:.375rem}
+}
+/* An upright tablet or a computer: the page fills the window, and the cards sit four
+   to a row. */
+@media (min-width:40em) and (min-height:44em),(min-width:64em){
+  :root{--col:36rem}
+  body{min-height:100svh}
+  .ask{font-size:var(--t4)}
+  .certs li{width:calc(25% - 2 * var(--gut))}
+}
+/* Where the browser can, going to another of these pages slides and fades the question:
+   off to the left and in from the right after an answer, and the other way on going
+   back. The bar, footer and dots stay still.
+   It needs no script. Each page's question sits in a box that stands --slide further
+   left than the box on the page before, with its contents moved back by as much, so
+   the page itself looks no different. The box is as tall as the space between the bar
+   and the footer on every page, so it only ever moves sideways. The browser moves the
+   old box to the new box's
+   place, which carries both questions the right way. The old question fades out early
+   in the move and the new one fades in late, so the two are not seen at once.
+   .n1 to .n4 say how many questions come before the page's own. */
+:root{--slide:4rem}
+.q{position:relative;left:calc(var(--n,0) * -1 * var(--slide))}
+.q > *{position:relative;left:calc(var(--n,0) * var(--slide))}
+.n1{--n:1}
+.n2{--n:2}
+.n3{--n:3}
+.n4{--n:4}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .q{view-transition-name:q}
+  ::view-transition-group(q){animation-duration:.35s}
+  ::view-transition-old(q){animation-duration:.15s}
+  ::view-transition-new(q){animation-duration:.2s;animation-delay:.15s}
+}
+</style>
+</head>
+<body>
+
+<a class="vh skip" href="#main">Skip to content</a>
+<header class="bar">
+  <details class="menu">
+    <summary aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </summary>
+    <nav class="sheet" aria-label="Site">
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">ATAR Calculator</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </nav>
+  </details>
+  <a class="brand" href="#"><img src="provident-logo-white.png" alt="Provident" width="600" height="170"></a>
+  <a href="#" aria-label="Sign in">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+  </a>
+</header>
+
+<main id="main">
+  <div class="q n4">
+    <!-- Draft only: method="dialog" lets Sign up check the form and then do nothing. -->
+    <form class="send" method="dialog">
+      <h1 class="ask"><label for="email">My parent or guardian's email is</label></h1>
+      <input class="field" type="email" id="email" name="email" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <p class="note">We email them to ask for their consent.</p>
+      <label class="agree"><input type="checkbox" id="agree" name="agree" required><span>I agree to the <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.</span></label>
+      <p class="acts"><a class="back" href="student-age.html" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg></a><button class="btn" type="submit">Sign up</button></p>
+    </form>
+  </div>
+  <div class="dots" role="img" aria-label="Step 4 of 4"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p class="company">PROVIDENT MARKING PROPRIETARY LIMITED<br>ABN 26 701 441 625</p>
+    <ul>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li>Contact: <a href="mailto:enquiries@providentmarking.com.au">enquiries@providentmarking.com.au</a></li>
+    </ul>
+    <a class="region" href="#" aria-label="Change region">
+      <svg viewBox="2.25 2.25 19.5 19.5" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>
